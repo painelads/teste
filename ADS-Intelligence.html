@@ -1,0 +1,2059 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ADS Intelligence</title>
+<style>
+:root{--nav:#111c30;--blue:#2563eb;--bg:#f1f5f9;--white:#fff;--ink:#172438;--muted:#52647d;--line:#e2e8f0;--green:#137348;--red:#a32638;--pad:28px;font:16px/1.45 Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}a{color:var(--blue)}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.25rem);line-height:1.13;letter-spacing:-.045em}h2{font-size:1.06rem;letter-spacing:-.015em}h3{font-size:.98rem}.muted{color:var(--muted)}.small{font-size:.815rem}.sidebar{position:fixed;inset:0 auto 0 0;width:258px;background:var(--nav);color:#f3f7ff;display:flex;flex-direction:column;z-index:4}.brand{display:flex;align-items:center;gap:12px;padding:24px 20px 22px;border-bottom:1px solid #28364d}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);color:white}.brand strong{display:block;font-size:1.02rem}.brand small{display:block;font-size:.78rem;color:#aebdd5}.nav{overflow:auto;padding:7px 12px 16px;flex:1}.nav-label{margin:17px 11px 6px;color:#9cacc6;font-size:.72rem;font-weight:700;letter-spacing:.085em;text-transform:uppercase}.nav button{display:flex;gap:10px;align-items:center;width:100%;padding:9px 10px;margin:2px 0;border:0;border-radius:8px;background:none;color:#cfd9eb;text-align:left;font-size:.84rem;font-weight:550}.nav button:hover{background:#22334d;color:white}.nav button[aria-current=page]{background:#223d6b;color:white;box-shadow:inset 3px 0 #6095ff}.nav button[aria-current=page] svg{color:#81aaff}.sidebar-foot{border-top:1px solid #28364d;padding:14px 18px;color:#aebdd5;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}.sidebar-foot button{background:none;color:#dbe7ff;border:0;padding:3px;font-size:inherit}.shell{margin-left:258px;min-height:100vh}.top{position:sticky;top:0;z-index:3;background:white;border-bottom:1px solid var(--line);height:61px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:12px}.crumb{display:flex;gap:10px;align-items:center;font-size:.875rem;color:var(--muted)}.crumb strong{color:var(--ink)}.crumb-divider{color:#a1afc2}.storage{display:flex;gap:7px;align-items:center;white-space:nowrap;color:var(--muted);font-size:.8rem}.storage i{width:8px;height:8px;border-radius:50%;background:#16a36b}.storage.error i{background:#e53b57}.mobile{display:none!important}main{padding:25px var(--pad) 40px;max-width:1720px;margin:auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:19px}.page-head p{margin-top:6px;color:var(--muted);font-size:.9rem}.panel,.filters,.metric{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 5px #182e4d07}.panel{padding:17px;margin-bottom:15px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.panel-head p{margin-top:3px}.filters{display:flex;gap:10px;align-items:end;flex-wrap:wrap;padding:12px;margin-bottom:15px}.filters label{flex:1;min-width:125px}.filters label:has(input[type=date]){min-width:145px}.filters label:has(.multi){position:relative}.multi summary{list-style:none;border:1px solid #cbd5e1;border-radius:7px;background:white;padding:7px 10px;color:var(--ink);font-weight:400;cursor:pointer}.multi summary::-webkit-details-marker{display:none}.multi>div{position:absolute;top:100%;left:0;z-index:2;background:white;padding:8px;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 24px #17243825;min-width:200px;max-height:315px;overflow:auto}.multi .check{margin:4px 0;white-space:nowrap}.multi button{margin:4px 0}.field,.filters label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:650;color:#42536c}input,select,textarea{width:100%;min-width:0;padding:7px 9px;background:white;border:1px solid #cbd5e1;border-radius:7px;color:var(--ink);font-weight:400}select{appearance:none;padding-right:27px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2352647d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:right 7px center;background-repeat:no-repeat}input[type=checkbox]{width:auto;accent-color:var(--blue)}input:invalid, input.invalid{border-color:#e46779;background:#fff7f8}textarea{min-height:75px;resize:vertical}.check{display:flex;align-items:center;gap:6px;font-size:.85rem}.btn,.icon{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);font-size:.86rem;font-weight:650;padding:7px 11px;text-decoration:none;min-height:36px}.btn:hover,.icon:hover{background:#eff5ff;border-color:#a7c0f5}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.primary:hover{background:#1d4ed8}.btn.danger{color:var(--red)}.btn.tiny{font-size:.8rem;padding:4px 7px;min-height:28px}.tools,.form-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.form-actions{margin-top:14px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}.metrics.secondary{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:15px}.metric{display:block;text-align:left;padding:13px 14px;min-height:103px;color:var(--ink);overflow:hidden}.metric[data-go]:hover{border-color:#93b8ff;box-shadow:0 3px 9px #2563eb22}.metric-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.86rem;color:var(--muted);font-weight:650}.metric-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:#edf4ff;color:#245bd2}.metric strong{display:block;font-size:clamp(1.19rem,2.4vw,1.67rem);white-space:nowrap;letter-spacing:-.045em;margin:2px 0}.metric .delta{display:block;min-height:1em;font-size:.79rem;color:var(--muted);white-space:nowrap}.metric .up{color:var(--green)}.metric .down{color:var(--red)}.secondary .metric{min-height:76px}.secondary .metric strong{font-size:1.14rem}.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:13px}.grid.equal{grid-template-columns:repeat(2,minmax(0,1fr))}.table-wrap{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:.86rem}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e9eef5;vertical-align:middle;white-space:nowrap}th{background:#f6f8fc;font-size:.82rem;color:#42536c;font-weight:650}th[data-sort]{cursor:pointer}th[aria-sort=ascending]::after{content:"  ↑"}th[aria-sort=descending]::after{content:"  ↓"}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8faff}td input:not([type=checkbox]){min-width:87px;max-width:142px}.numeric{text-align:right;font-variant-numeric:tabular-nums}.wrap{white-space:normal}.tag{display:inline-block;border-radius:20px;padding:3px 8px;background:#edf1f6;color:#43546d;font-weight:650;font-size:.75rem;white-space:nowrap}.tag.good{background:#dcfce8;color:#15603a}.tag.warn{background:#fff2d5;color:#815016}.tag.bad{background:#ffe4e8;color:#9c2539}.tag.info{background:#e8f0ff;color:#254fa3}.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px;border-bottom:1px solid #dce5f1}.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 10px;color:var(--muted);font-size:.875rem;font-weight:650}.tabs button[aria-selected=true]{color:#1e54cc;border-bottom-color:var(--blue)}.empty{min-height:120px;display:grid;place-content:center;text-align:center;color:var(--muted);gap:4px;padding:15px}.empty strong{color:var(--ink)}.chart{position:relative;width:100%;height:198px;display:block}.axis-empty{height:170px;background:repeating-linear-gradient(to bottom,transparent 0 32px,#e9eff6 33px 34px);border-bottom:1px solid var(--line);position:relative;display:grid;place-items:center}.axis-empty .empty{background:white;border:1px solid var(--line);border-radius:10px;min-height:auto}.legend{display:flex;flex-wrap:wrap;gap:8px 13px;font-size:.8rem;color:var(--muted);margin-top:9px}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:9px;height:9px;border-radius:2px;background:var(--swatch);display:inline-block}.channel-line{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #edf1f6;font-size:.86rem}.channel-line:last-child{border:0}.track{height:7px;background:#edf2fa;border-radius:8px;overflow:hidden}.track i{display:block;height:100%;background:var(--blue);border-radius:8px}.line-list{display:grid;gap:8px}.line-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #edf1f6;font-size:.875rem}.line-item:last-child{border:0}.notice{background:#edf4ff;color:#254983;border:1px solid #c8dbff;border-radius:8px;padding:9px 11px;margin:0 0 13px;font-size:.87rem}.notice.warn{background:#fff7e5;border-color:#ffe0a4;color:#774714}.notice.bad{background:#fff0f1;border-color:#ffc8ce;color:#922839}.form-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.stack>*+*{margin-top:10px}.heat{table-layout:fixed;min-width:440px;border-spacing:4px;border-collapse:separate}.heat th,.heat td{text-align:center;border:0;padding:8px 4px;border-radius:6px}.heat th:first-child{width:90px}.heat td{background:var(--heat,#e5e7eb);color:var(--heat-ink,#172438)}dialog{border:1px solid var(--line);border-radius:13px;box-shadow:0 25px 90px #0f1e4470;width:min(720px,calc(100% - 24px));max-height:90vh;overflow:auto;padding:18px;color:var(--ink)}dialog::backdrop{background:#101d3c88}#toast{position:fixed;z-index:6;bottom:18px;right:18px;background:var(--nav);color:#fff;border-radius:9px;max-width:min(500px,calc(100% - 36px));padding:11px 14px;box-shadow:0 5px 24px #17243855;font-size:.9rem}#toast:empty{display:none}.comfortable th,.comfortable td{padding-block:13px}.comfortable .panel{padding:23px}.right{text-align:right}
+@media(max-width:1140px){:root{--pad:19px}.sidebar{width:218px}.shell{margin-left:218px}.nav button{font-size:.81rem}.metric{padding:10px}.grid{grid-template-columns:1fr 1fr}}@media(max-width:880px){.sidebar{transform:translateX(-100%);width:250px;transition:transform .16s}.sidebar.open{transform:none;box-shadow:0 0 0 100vmax #0f172a70}.shell{margin:0}.top{justify-content:flex-start}.storage{margin-left:auto}.mobile{display:inline-flex!important}}@media(max-width:590px){:root{--pad:12px}.metrics,.metrics.secondary{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.grid.equal{grid-template-columns:1fr}.page-head{display:block}.page-head .tools{margin-top:10px}.crumb>span{display:none}.panel{padding:12px}}
+@media print{.top,.sidebar,.filters,.tools,.tabs,.btn,#toast{display:none!important}.shell{margin:0}main{padding:0}.panel{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>
+<div class="shell">
+  <header class="top"><button class="icon mobile" type="button" data-act="menu" aria-label="Abrir menu">☰</button><div class="crumb"><span>Workspace</span><span class="crumb-divider">/</span><strong id="crumb">Visão Geral</strong></div><span id="storage" class="storage"><i></i> Base local</span></header>
+  <main id="app" tabindex="-1" aria-busy="true"><p>Carregando base local…</p></main>
+</div>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+<script>
+'use strict';
+const CHANNELS = [
+  {id:'ml',name:'Mercado Livre',color:'#EAB308'}, {id:'sh',name:'Shopee',color:'#EA580C'},
+  {id:'mg',name:'Magalu',color:'#2563EB'}, {id:'mm',name:'MadeiraMadeira',color:'#16A34A'}
+];
+const SELLERS = 'Casa 812;Casa Giulia;Clarice;CM Decor;Decore ART;Flow;Evidência;Jcarvalho;JM Móveis;Move;RTA;Rubra;Armonari;São Carlos;Una;Vintage'.split(';');
+const INPUTS = ['investment','impressions','clicks','sales'];
+const METRICS = {sales:'Vendas ADS',investment:'Investimento',roas:'ROAS',acos:'ACOS',impressions:'Impressões',clicks:'Cliques',ctr:'CTR',cpc:'CPC',cpm:'CPM'};
+const PERCENT = ['acos','ctr'], COSTS = ['acos','cpc','cpm'];
+const COLORS = ['#FECACA','#FEF3C7','#B5F5D1','#40D878','#166534'];
+const DEFAULTS = {goal:5,reserve:20,minSpend:100,minClicks:100,minDays:3,coverage:100,trend:5,
+  perf:[60,80,100,120],pace:[80,95,105,120],heat:[60,80,100,120],weights:[40,25,20,15],scoreVersion:1,
+  channelGoals:{},operationGoals:{},operationMinimums:{},mappings:{},reports:{},decisions:{},period:'month',home:'overview',density:'compact',remember:true,backupDays:7};
+const fresh = () => ({schema:1,sellers:SELLERS.map((name,index)=>({id:'s'+(index+1),name,aliases:[],periods:[['1900-01-01',null]],channels:{},links:{}})),
+  records:{}, drafts:{}, plans:{}, adjustments:[], events:[], decisions:[], batches:[], closures:{}, audit:[], settings:structuredClone(DEFAULTS), filters:{}, lastBackup:null});
+const freshShape=fresh();
+const $ = id => document.getElementById(id);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const localISO = (d=new Date()) => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const today = () => localISO(), monthOf = d => d.slice(0,7), dateOf = iso => new Date(iso+'T12:00:00');
+function shift(d,n){const when=dateOf(d);when.setDate(when.getDate()+n);return localISO(when);}
+const daysBetween=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000);
+const monthStart=m=>m+'-01';
+function monthShift(m,n){const d=dateOf(monthStart(m));d.setMonth(d.getMonth()+n);return monthOf(localISO(d));}
+const monthEnd=m=>shift(monthStart(monthShift(m,1)),-1);
+const rangeDays=(a,b)=>Math.max(0,daysBetween(a,b)+1);
+const minDate=(a,b)=>a<b?a:b, maxDate=(a,b)=>a>b?a:b;
+const lastObservedDay=(m)=>minDate(monthEnd(m),today());
+const isDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(+dateOf(d))&&localISO(dateOf(d))===d;
+const isMonth=m=>typeof m==='string'&&isDate(m+'-01');
+const num=(value,digits=2)=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:digits}).format(value);
+const brl=value=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value);
+const dateBR=d=>isDate(d)?d.split('-').reverse().join('/'):d;
+const monthBR=m=>isMonth(m)?dateBR(m+'-01').slice(3):m;
+function parseNumber(raw){
+  const s=String(raw??'').trim().replace(/^R\$\s*/i,'').replace(/\s/g,'').replace(/[%x]$/i,'');
+  if(!s) return null;
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) return Number(s.replace(/\./g,'').replace(',','.'));
+  if(/^-?\d+(,\d+)?$/.test(s)) return Number(s.replace(',','.'));
+  if(/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+  return NaN;
+}
+const id=()=>globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36)+Math.random().toString(36).slice(2);
+const now=()=>new Date().toISOString();
+const key=(date,seller,channel)=>[date,seller,channel].join('|');
+const split=k=>k.split('|');
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+const validAmount=n=>finite(n)&&n>=0&&n<=9e12;
+const roundMoney=n=>Math.round((n+Number.EPSILON)*100)/100;
+const divide=(a,b)=>b>0?a/b:null;
+const percent=(a,b)=>b>0?100*a/b:null;
+const isClosed=(d,data=S)=>data.closures[monthOf(d)]?.status==='closed';
+function rulesAt(d){
+  const state=S.closures[monthOf(d)];
+  return state?.status==='closed'?state.history.find(item=>item.type==='close')?.snapshot?.settings??S.settings:S.settings;
+}
+const sellerName=(id)=>S.sellers.find(s=>s.id===id)?.name??id;
+const channelName=id=>CHANNELS.find(c=>c.id===id)?.name??id;
+const operationName=(s,c)=>sellerName(s)+' · '+channelName(c);
+const inPeriods=(periods,d)=>periods.some(([start,end])=>d>=start&&(!end||d<=end));
+const active=(s,c,d)=>inPeriods(s.periods,d)&&inPeriods(s.channels[c]??[['1900-01-01',null]],d);
+function changePeriods(periods,on,d){
+  const list=structuredClone(periods), index=list.findLastIndex(([start,end])=>d>=start&&(!end||d<=end));
+  if(on&&index<0){const next=list.find(([start])=>start>d);list.push([d,next?shift(next[0],-1):null]);list.sort((a,b)=>a[0].localeCompare(b[0]));}
+  if(!on&&index>=0){if(list[index][0]===d)list.splice(index,1);else list[index][1]=shift(d,-1);}
+  return list;
+}
+function combinations(f={},a=today(),b=a){
+  const selected=(v,id)=>!(Array.isArray(v)?v.length:v)||(Array.isArray(v)?v.includes(id):v===id);
+  return S.sellers.filter(s=>selected(f.s,s.id)).flatMap(s=>CHANNELS.filter(c=>selected(f.c,c.id)).map(c=>({s,c,active:active(s,c.id,b),expected:expected(s,c.id,a,b)})));
+}
+function expected(s,c,a,b){
+  if(b<a)return 0;
+  let count=0;
+  for(const [sa,sb] of s.periods) for(const [ca,cb] of s.channels[c]??[['1900-01-01',null]]){
+    count+=rangeDays(maxDate(a,maxDate(sa,ca)),minDate(b,minDate(sb??b,cb??b)));
+  }
+  return count;
+}
+function records(f={},a='1900-01-01',b='9999-12-31',data=S){
+  const match=(f,id)=>!(Array.isArray(f)?f.length:f)||(Array.isArray(f)?f.includes(id):f===id);
+  return Object.values(data.records).filter(r=>r.date>=a&&r.date<=b&&match(f.s,r.s)&&match(f.c,r.c));
+}
+function totals(list){
+  const v={investment:0,sales:0,impressions:0,clicks:0,count:list.length,days:0};
+  if(!list.length){for(const k of Object.keys(METRICS))v[k]=null;return v;}
+  const dates=new Set();let investmentCents=0,salesCents=0;
+  for(const r of list){investmentCents+=Math.round(r.investment*100);salesCents+=Math.round(r.sales*100);v.impressions+=r.impressions;v.clicks+=r.clicks;dates.add(r.date);}
+  v.investment=investmentCents/100;v.sales=salesCents/100;
+  Object.assign(v,{days:dates.size,roas:divide(v.sales,v.investment),acos:percent(v.investment,v.sales),ctr:percent(v.clicks,v.impressions),cpc:divide(v.investment,v.clicks),cpm:v.impressions>0?v.investment*1000/v.impressions:null});
+  return v;
+}
+function fmt(k,v){
+  if(!finite(v))return '—';
+  if(['sales','investment','cpc','cpm'].includes(k))return brl(v);
+  if(k==='roas')return num(v)+'×';
+  if(PERCENT.includes(k))return num(v)+'%';
+  return num(v,k==='impressions'||k==='clicks'?0:2);
+}
+function delta(a,b){return finite(a)&&finite(b)&&b!==0?100*(a-b)/b:null;}
+function coverage(f,a,b,list=records(f,a,b)){
+  const end=minDate(b,today()), byId = new Map(S.sellers.map(s=>[s.id,s]));
+  const n=combinations(f,a,end).reduce((sum,o)=>sum+o.expected,0);
+  const present=list.filter(r=>r.date<=end&&byId.has(r.s)&&active(byId.get(r.s),r.c,r.date)).length;
+  return {n,present,value:n?100*present/n:null};
+}
+function interval(f){
+  const t=today(), m=monthOf(t), yr=t.slice(0,4);
+  const p=f.period??'month', len=Number(p);
+  if(p==='custom')return [f.from||monthStart(m),f.to||t];
+  if(p==='today')return [t,t];
+  if(p==='yesterday')return [shift(t,-1),shift(t,-1)];
+  if(p==='year')return [yr+'-01-01',t];
+  if(p==='week'){const day=(dateOf(t).getDay()+6)%7;return [shift(t,-day),t];}
+  if(p==='month')return [monthStart(f.month||m),lastObservedDay(f.month||m)];
+  if(len>0)return [shift(t,1-len),t];
+  return [monthStart(m),t];
+}
+function comparison(f,a,b){
+  if(f.compare==='custom'&&isDate(f.prevFrom)&&isDate(f.prevTo))return [f.prevFrom,f.prevTo];
+  if(f.compare==='previous')return [shift(a,-rangeDays(a,b)),shift(a,-1)];
+  if(f.period==='month'){
+    const m=monthShift(monthOf(a),-1);
+    return [monthStart(m),minDate(monthEnd(m),shift(monthStart(m),Math.max(0,daysBetween(a,b))))];
+  }
+  if(f.period==='year'){
+    const prior=d=>{const y=String(Number(d.slice(0,4))-1)+d.slice(4);return isDate(y)?y:y.slice(0,7)+'-28';};
+    return [prior(a),prior(b)];
+  }
+  if(f.period==='week'||a===b)return [shift(a,-7),shift(b,-7)];
+  return [shift(a,-rangeDays(a,b)),shift(a,-1)];
+}
+function goal(s,c,m){
+  return S.plans[key(m,s,c)]?.goal??S.settings.operationGoals[key('goal',s,c)]??S.settings.channelGoals[c]??S.settings.goal;
+}
+function validation(raw,s,c,d,prior=false){
+  if(!s||!CHANNELS.some(ch=>ch.id===c)||!isDate(d))return {error:'Operação ou data inválida.'};
+  if(d>today())return {error:'A data do acompanhamento deve ser hoje ou anterior.'};
+  if(!active(s,c,d)&&!prior)return {error:'Operação inativa na data.'};
+  if(isClosed(d))return {error:'Mês fechado.'};
+  const v={};
+  for(const k of INPUTS){
+    const value=typeof raw[k]==='number'?raw[k]:parseNumber(raw[k]);
+    if(!validAmount(value)||(['impressions','clicks'].includes(k)&&!Number.isSafeInteger(value)))return {error:METRICS[k]+': preencha um número válido e não negativo.'};
+    v[k]=['investment','sales'].includes(k)?roundMoney(value):value;
+  }
+  if(v.clicks>v.impressions)return {error:'Cliques excedem impressões.'};
+  const reserve=typeof raw.reserve==='number'?raw.reserve:parseNumber(raw.reserve);
+  if(Number.isNaN(reserve)||(reserve!==null&&(!validAmount(reserve)||reserve>v.investment)))return {error:'O gasto da reserva deve estar entre zero e o investimento.'};
+  return {value:{...v,date:d,s:s.id,c,reserve:roundMoney(reserve??0),zero:v.investment===0,notes:String(raw.notes??'')}};
+}
+function validatePlan(raw,s,c,m){
+  if(!s||!CHANNELS.some(ch=>ch.id===c)||!isMonth(m))return {error:'Operação ou mês inválido.'};
+  if(isClosed(m))return {error:'Mês fechado.'};
+  if(!expected(s,c,monthStart(m),monthEnd(m)))return {error:'Operação sem vigência no mês.'};
+  const n=k=>typeof raw[k]==='number'?raw[k]:parseNumber(raw[k]);
+  const budget=n('budget'), reserve=n('reserve'), target=n('goal');
+  if(!validAmount(budget)||!validAmount(reserve)||reserve>100||!validAmount(target)||target===0)return {error:'Informe orçamento, reserva entre 0 e 100 e meta ROAS positiva.'};
+  return {value:{m,s:s.id,c,budget:roundMoney(budget),reserve,goal:target}};
+}
+function budgetFor(m,s,c,asOf=lastObservedDay(m),knownRecords){
+  const k=key(m,s,c), plan=S.plans[k], begin=monthStart(m), end=monthEnd(m), cutoff=minDate(asOf,end);
+  const horizon=rangeDays(begin,end), observed=rangeDays(begin,cutoff);
+  const list=knownRecords??records({s,c},begin,cutoff), allMonth=knownRecords??records({s,c},begin,end);
+  const realized=totals(list), spent=realized.investment??0;
+  const used=roundMoney(list.reduce((sum,r)=>sum+(r.reserve||0),0));
+  const adjustments=S.adjustments.filter(a=>a.k===k&&a.date<=cutoff);
+  const events=S.events.filter(e=>e.allocations.some(a=>a.k===k));
+  const allocations=events.map(e=>({...e,amount:e.allocations.find(a=>a.k===k).amount}));
+  const adjustmentsTotal=adjustments.filter(a=>a.type==='add').reduce((sum,a)=>sum+a.amount,0);
+  const original=plan?.budget??0, initial=roundMoney(original*(plan?.reserve??0)/100);
+  let reserve=initial, operating=original-initial, plannedOperating=(original-initial)*observed/horizon;
+  for(const a of adjustments){
+    const part=a.dest==='reserve'?a.amount:a.dest==='proportional'?roundMoney(a.amount*plan.reserve/100):a.dest==='release'?-a.amount:0;
+    const oper=(a.dest==='release'?0:a.amount)-part;
+    reserve+=part;operating+=oper;
+    plannedOperating+=oper*rangeDays(a.date,cutoff)/rangeDays(a.date,end);
+  }
+  const pastAuthorized=allocations.filter(e=>e.authorized&&e.start<=cutoff).reduce((sum,e)=>sum+e.amount,0);
+  const futureAuthorized=allocations.filter(e=>e.authorized&&e.start>cutoff).reduce((sum,e)=>sum+e.amount,0);
+  const committed=allocations.filter(e=>e.start>cutoff).reduce((sum,e)=>sum+e.amount,0);
+  const planned=roundMoney(plannedOperating+pastAuthorized);
+  const reserveBalance=roundMoney(reserve-used), free=roundMoney(reserveBalance-committed);
+  const operatingSpent=roundMoney(spent-used), operatingBalance=roundMoney(operating-operatingSpent);
+  const total=roundMoney(original+adjustmentsTotal), balance=roundMoney(total-spent);
+  const seller=S.sellers.find(x=>x.id===s), days=new Set(list.map(r=>r.date));
+  let completeThrough=shift(begin,-1), missing=false;
+  for(let d=begin;d<=cutoff;d=shift(d,1)){
+    if(seller&&active(seller,c,d)&&!days.has(d)){missing=true;break;}
+    completeThrough=d;
+  }
+  const remaining=rangeDays(shift(completeThrough,1),end), elapsed=rangeDays(begin,completeThrough);
+  const ideal=plan&&remaining?Math.max(0,operatingBalance)/remaining:null;
+  const pace=percent(spent,planned), bands=rulesAt(cutoff).pace;
+  const unauthorized=used>pastAuthorized+.001||reserveBalance<0||free<0;
+  let status=!plan?'Sem planejamento':balance<0?'Orçamento excedido':unauthorized?'Reserva em risco':missing?'Dados incompletos':
+    pace===null?'Sem ritmo calculável':pace<bands[0]?'Muito abaixo':pace<bands[1]?'Abaixo':pace<=bands[2]?'Dentro':pace<=bands[3]?'Acima':'Acelerado';
+  const rhythm=plan&&!missing&&elapsed>0?roundMoney(spent+spent/elapsed*remaining):null;
+  const projectedIdeal=plan?roundMoney(spent+(remaining?Math.max(0,operatingBalance):0)):null;
+  return {k,plan,m,s,c,spent,used,operating,operatingSpent,operatingBalance,reserve,reserveBalance,free,committed,planned,initial,original,adjustmentsTotal,total,balance,remaining,ideal,base:plan?roundMoney((original-initial)/horizon):null,pace,status,missing,unauthorized,rhythm,projectedIdeal,strategic:projectedIdeal===null?null:roundMoney(projectedIdeal+Math.min(futureAuthorized,Math.max(0,reserveBalance))),realized,completeThrough,allMonth};
+}
+function reserveAllowed(r){
+  if(r.reserve===0)return '';
+  const m=monthOf(r.date), b=budgetFor(m,r.s,r.c,monthEnd(m));
+  const previous=S.records[key(r.date,r.s,r.c)]?.reserve??0;
+  const authorized=S.events.filter(e=>e.authorized&&e.start<=r.date).flatMap(e=>e.allocations).filter(a=>a.k===b.k).reduce((s,a)=>s+a.amount,0);
+  const usedThrough=b.allMonth.filter(x=>x.date<=r.date).reduce((s,x)=>s+(x.reserve||0),0);
+  const reserveAsOf=budgetFor(m,r.s,r.c,r.date).reserve;
+  if(!b.plan||roundMoney(b.used-previous+r.reserve)>b.reserve+.001||roundMoney(usedThrough-previous+r.reserve)>Math.min(authorized,reserveAsOf)+.001)return 'A reserva exige saldo e evento autorizado para a operação.';
+  return '';
+}
+function performance(v,target,cov,operation='',asOf=today()){
+  const rules=rulesAt(asOf), config={...rules,...rules.operationMinimums[operation]};
+  const level=percent(v.roas??0,target), bands=config.perf;
+  if(v.roas===null||v.investment<config.minSpend||v.clicks<config.minClicks||v.days<config.minDays||cov===null||cov<config.coverage)return {level,status:'Dados insuficientes'};
+  return {level,status:level>=bands[3]?'Excelente':level>=bands[2]?'Saudável':level>=bands[1]?'Atenção':level>=bands[0]?'Baixo':'Crítico'};
+}
+const matrix={
+  Excelente:['Avaliar escala','Manter ou avaliar escala','Revisar verba e autorização'],
+  Saudável:['Avaliar aumento gradual','Manter','Controlar ritmo'],
+  Atenção:['Otimizar antes de aumentar','Monitorar','Reavaliar'],
+  Baixo:['Diagnosticar','Revisar','Avaliar redução'],
+  Crítico:['Diagnosticar','Reavaliar','Priorizar revisão ou redução']
+};
+function decision(o,a,b,list,prior){
+  const m=monthOf(b), s=o.s.id,c=o.c.id, v=totals(list), cov=coverage({s,c},a,b,list);
+  const target=weightedTargets(list,combinations({s,c},a,b),a,b).actual??goal(s,c,m);
+  const rules=rulesAt(b), p=performance(v,target,cov.value,key('goal',s,c),b), budget=budgetFor(m,s,c,b);
+  const band=budget.pace===null?1:budget.pace<rules.pace[1]?0:budget.pace>rules.pace[2]?2:1;
+  const trend=delta(v.sales,totals(prior).sales);
+  const trendText=trend===null?'Indeterminada':trend>rules.trend?'Crescimento':trend<-rules.trend?'Queda':'Estabilidade';
+  const finance=['Orçamento excedido','Reserva em risco','Acelerado'].includes(budget.status);
+  const opportunity=!budget.missing&&budget.plan&&budget.operatingBalance>0&&['Excelente','Saudável'].includes(p.status)&&band<=1;
+  const group=finance?'Risco financeiro':p.status==='Crítico'||p.status==='Baixo'?'Crítico':opportunity?'Oportunidade':p.status==='Saudável'||p.status==='Excelente'?'Saudável':p.status;
+  const rule=finance?'Revisar limite e autorização antes de investir':p.status==='Dados insuficientes'?'Completar dados e confirmar cobertura':(!budget.plan||budget.missing||budget.operatingBalance<=0)&&matrix[p.status][band].startsWith('Avaliar')?'Revisar planejamento, saldo e pendências':matrix[p.status][band];
+  const recommendation=rules.decisions[rule]||rule;
+  return {s,c,v,p,budget,target,trend,trendText,group,recommendation,cov};
+}
+function weightedTargets(list,ops,a,b){
+  let plannedBudget=0,plannedSales=0,actualSpend=0,actualGoal=0;
+  for(let m=monthOf(a);m<=monthOf(b);m=monthShift(m,1)){
+    for(const o of ops){
+      const p=S.plans[key(m,o.s.id,o.c.id)];
+      if(p){const approved=p.budget+S.adjustments.filter(x=>x.k===key(m,p.s,p.c)&&x.type==='add'&&x.date<=b).reduce((sum,x)=>sum+x.amount,0);plannedBudget+=approved;plannedSales+=approved*p.goal;}
+    }
+  }
+  for(const r of list){actualSpend+=r.investment;actualGoal+=r.investment*(r.goalSnapshot??goal(r.s,r.c,monthOf(r.date)));}
+  return {plannedSales,planned:divide(plannedSales,plannedBudget),actual:divide(actualGoal,actualSpend),attainment:percent(totals(list).sales??0,actualGoal)};
+}
+
+let S=fresh(), database=null, fallback=false, queue=Promise.resolve(), storageError=false, revision=0;
+const DB_NAME='ads-intelligence-v1', LOCAL_KEY=DB_NAME+'-storage';
+function recordAudit(data,entity,action,detail='',before=null,after=null){
+  data.audit.unshift({id:id(),date:now(),entity,action,detail,before,after});
+}
+function setStorage(message,error=false){
+  storageError=error;
+  $('storage').classList.toggle('error',error);
+  $('storage').innerHTML='<i></i> '+esc(message);
+}
+async function openStorage(){
+  try{
+    database=await new Promise((resolve,reject)=>{
+      const request=indexedDB.open(DB_NAME,1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('state');
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=()=>reject(request.error);
+      request.onblocked=()=>reject(new Error('Feche as outras janelas do sistema e tente novamente.'));
+    });
+    database.onversionchange=()=>database.close();
+    const saved=await new Promise((resolve,reject)=>{
+      const req=database.transaction('state').objectStore('state').get('app');
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+    if(saved){S=saved.data;revision=saved.rev;}
+    setStorage('Base local');
+  }catch(error){
+    fallback=true;
+    try{
+      const temp=LOCAL_KEY+'-test';localStorage.setItem(temp,'1');localStorage.removeItem(temp);
+      const saved=JSON.parse(localStorage.getItem(LOCAL_KEY)||'null');
+      if(saved){S=saved.data;revision=saved.rev;}
+      setStorage('Base local');
+    }catch(other){setStorage('Armazenamento indisponível',true);}
+  }
+}
+function commit(change){
+  const next=queue.then(async()=>{
+    if(storageError&&fallback)throw new Error('O navegador bloqueou a persistência local.');
+    let result, saved;
+    if(fallback){
+      const previous=JSON.parse(localStorage.getItem(LOCAL_KEY)||'null');
+      if(previous&&previous.rev!==revision){S=previous.data;revision=previous.rev;throw new Error('Outra janela alterou a base. A tela foi atualizada. Tente novamente.');}
+      const data=structuredClone(S);result=change(data);saved={data,rev:revision+1};
+      localStorage.setItem(LOCAL_KEY,JSON.stringify(saved));
+    }else{
+      await new Promise((resolve,reject)=>{
+        const tr=database.transaction('state','readwrite');
+        const store=tr.objectStore('state'), req=store.get('app');
+        let failure;
+        tr.oncomplete=resolve;
+        tr.onabort=()=>reject(failure??tr.error??new Error('Gravação cancelada.'));
+        req.onsuccess=()=>{
+          try{
+            const previous=req.result;
+            if(previous&&previous.rev!==revision){S=previous.data;revision=previous.rev;throw new Error('Outra janela alterou a base. A tela foi atualizada. Tente novamente.');}
+            const data=structuredClone(S);result=change(data);saved={data,rev:revision+1};store.put(saved,'app');
+          }catch(error){failure=error;tr.abort();}
+        };
+      });
+    }
+    S=saved.data;revision=saved.rev;setStorage('Salvo no navegador');
+    return result;
+  });
+  queue=next.catch(()=>{});
+  return next;
+}
+function ensureOpen(date,data=S){if(isClosed(date,data))throw new Error('O mês '+monthBR(monthOf(date))+' está fechado.');}
+function putDaily(data,k,value,source='manual',batch=null){
+  ensureOpen(value.date,data);
+  const before=data.records[k]??null;
+  const target=before?.goalSnapshot??goal(value.s,value.c,monthOf(value.date));
+  const result={...value,goalSnapshot:target,source,batch,updated:now(),version:id()};
+  data.records[k]=result;delete data.drafts[k];
+  if(!batch)recordAudit(data,'Acompanhamento',before?'Editou':'Salvou',dateBR(value.date)+' · '+operationName(value.s,value.c),before,result);
+  return result;
+}
+function putPlan(data,k,value,batch=null){
+  ensureOpen(value.m,data);
+  const before=data.plans[k]??null;
+  const result={...value,original:before?.original??value.budget,updated:now(),version:id(),batch};
+  data.plans[k]=result;
+  if(!batch)recordAudit(data,'Planejamento',before?'Revisou':'Criou',monthBR(value.m)+' · '+operationName(value.s,value.c),before,result);
+  return result;
+}
+function validateBackup(candidate){
+  const map=o=>o!==null&&typeof o==='object'&&!Array.isArray(o), arr=Array.isArray;
+  const must=(ok,message)=>{if(!ok)throw new Error(message);};
+  must(map(candidate)&&candidate.schema===1&&Object.keys(candidate).every(k=>Object.hasOwn(freshShape,k)),'Versão ou estrutura de backup inválida.');
+  for(const p of ['records','drafts','plans','closures','settings','filters'])must(map(candidate[p]),'Seção inválida: '+p);
+  for(const p of ['sellers','adjustments','events','decisions','batches','audit'])must(arr(candidate[p]),'Seção inválida: '+p);
+  const c=candidate, validPeriods=p=>arr(p)&&p.every((range,i)=>arr(range)&&range.length===2&&isDate(range[0])&&(range[1]===null||isDate(range[1])&&range[1]>=range[0])&&(i===0||(p[i-1][1]&&range[0]>p[i-1][1])));
+  const ids=new Set(), names=new Set(), channels=new Set(CHANNELS.map(x=>x.id));
+  for(const s of c.sellers){
+    must(map(s)&&typeof s.id==='string'&&/^[a-zA-Z0-9-]+$/.test(s.id)&&!ids.has(s.id)&&typeof s.name==='string'&&norm(s.name)&&!names.has(norm(s.name))&&arr(s.aliases)&&s.aliases.every(v=>typeof v==='string')&&validPeriods(s.periods)&&map(s.channels)&&map(s.links),'Cadastro de seller inválido.');
+    for(const [k,p] of Object.entries(s.channels))must(channels.has(k)&&validPeriods(p),'Vigência de canal inválida.');
+    ids.add(s.id);names.add(norm(s.name));
+  }
+  const op=(s,c)=>ids.has(s)&&channels.has(c);
+  const validRecord=(k,r)=>map(r)&&op(r.s,r.c)&&isDate(r.date)&&k===key(r.date,r.s,r.c)&&INPUTS.every(p=>validAmount(r[p]))&&Number.isInteger(r.impressions)&&Number.isInteger(r.clicks)&&r.clicks<=r.impressions&&validAmount(r.reserve)&&r.reserve<=r.investment&&typeof r.version==='string';
+  const validPlan=(k,p)=>map(p)&&op(p.s,p.c)&&isMonth(p.m)&&k===key(p.m,p.s,p.c)&&validAmount(p.budget)&&validAmount(p.original)&&validAmount(p.reserve)&&p.reserve<=100&&validAmount(p.goal)&&p.goal>0&&typeof p.version==='string';
+  for(const [k,r] of Object.entries(c.records))must(validRecord(k,r),'Registro diário inválido.');
+  for(const [k,p] of Object.entries(c.plans))must(validPlan(k,p),'Planejamento inválido.');
+  for(const [k,r] of Object.entries(c.drafts)){const [d,s,ch]=split(k);must(map(r)&&isDate(d)&&op(s,ch)&&Object.values(r).every(v=>typeof v==='string'),'Rascunho inválido.');}
+  for(const a of c.adjustments)must(map(a)&&c.plans[a.k]&&isDate(a.date)&&monthOf(a.date)===split(a.k)[0]&&validAmount(a.amount)&&a.amount>0&&(['operating','reserve','proportional'].includes(a.dest)&&a.type==='add'||a.dest==='release'&&a.type==='release'),'Aporte ou liberação inválida.');
+  for(const e of c.events)must(map(e)&&typeof e.name==='string'&&isDate(e.start)&&isDate(e.end)&&e.end>=e.start&&typeof e.authorized==='boolean'&&arr(e.allocations)&&e.allocations.every(a=>map(a)&&c.plans[a.k]&&split(a.k)[0]===monthOf(e.start)&&validAmount(a.amount)&&a.amount>0),'Evento inválido.');
+  for(const [m,v] of Object.entries(c.closures))must(isMonth(m)&&map(v)&&['closed','open'].includes(v.status)&&arr(v.history),'Fechamento inválido.');
+  for(const v of c.decisions)must(map(v)&&op(v.s,v.c)&&isDate(v.a)&&isDate(v.b)&&v.a<=v.b&&typeof v.action==='string','Decisão inválida.');
+  for(const v of c.batches)must(map(v)&&typeof v.id==='string'&&arr(v.names)&&v.names.every(n=>typeof n==='string')&&arr(v.items)&&v.items.every(item=>map(item)&&typeof item.k==='string'&&['records','plans'].includes(item.collection)&&(item.before===null||(item.collection==='records'?validRecord(item.k,item.before):validPlan(item.k,item.before)))&&typeof item.after==='string'),'Lote inválido.');
+  for(const v of c.audit)must(map(v)&&typeof v.entity==='string'&&typeof v.action==='string'&&typeof v.date==='string','Auditoria inválida.');
+  const stringList=a=>arr(a)&&a.every(s=>typeof s==='string');
+  function validateSettings(cfg){
+    must(map(cfg),'Configurações inválidas.');
+    for(const k of ['goal','reserve','minSpend','minClicks','minDays','coverage','trend','backupDays','scoreVersion'])must(validAmount(cfg[k]),'Configuração inválida: '+k);
+    must(cfg.goal>0&&cfg.reserve<=100&&cfg.coverage<=100&&cfg.backupDays>=1&&cfg.scoreVersion>=1,'Configuração fora dos limites.');
+    for(const k of ['perf','pace','heat','weights'])must(arr(cfg[k])&&cfg[k].length===4&&cfg[k].every(validAmount)&&(k==='weights'?Math.abs(cfg[k].reduce((a,b)=>a+b,0)-100)<1e-6:cfg[k].every((n,i)=>!i||n>cfg[k][i-1])),'Faixas ou pesos inválidos.');
+    for(const k of ['channelGoals','operationGoals','operationMinimums','mappings','reports','decisions'])must(map(cfg[k]),'Configuração inválida: '+k);
+    for(const group of [cfg.channelGoals,cfg.operationGoals])must(Object.values(group).every(n=>validAmount(n)&&n>0),'Meta de operação ou canal inválida.');
+    for(const group of Object.values(cfg.operationMinimums))must(map(group)&&Object.entries(group).every(([k,v])=>['minSpend','minClicks','minDays','coverage'].includes(k)&&validAmount(v)&&(k!=='coverage'||v<=100)),'Critérios de operação inválidos.');
+    must(Object.values(cfg.mappings).every(v=>map(v)&&Object.values(v).every(stringList)),'Mapeamento inválido.');
+    must(Object.values(cfg.reports).every(stringList),'Modelo de relatório inválido.');
+    must(Object.values(cfg.decisions).every(v=>typeof v==='string'),'Regras de decisão inválidas.');
+    must(['compact','comfortable'].includes(cfg.density)&&typeof cfg.remember==='boolean','Preferências inválidas.');
+  }
+  validateSettings(c.settings);
+  for(const closure of Object.values(c.closures)){
+    for(const history of closure.history){
+      must(map(history)&&['open','close'].includes(history.type)&&typeof history.date==='string'&&typeof history.by==='string'&&typeof history.reason==='string','Histórico de fechamento inválido.');
+      if(history.snapshot)validateSettings(history.snapshot.settings);
+    }
+  }
+  for(const [field,domain] of [['s',ids],['c',channels]])if(Object.hasOwn(c.filters,field))must(arr(c.filters[field])&&c.filters[field].every(v=>domain.has(v)),'Filtro inválido: '+field);
+  for(const field of ['day','from','to','prevFrom','prevTo'])if(c.filters[field])must(isDate(c.filters[field]),'Data em filtro inválida.');
+  if(c.filters.month)must(isMonth(c.filters.month),'Mês em filtro inválido.');
+  return c;
+}
+
+const encoder=new TextEncoder(), decoder=new TextDecoder();
+function download(name,content,type){
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function csvText(rows){return '\ufeff'+rows.map(row=>row.map(x=>{
+  const s=typeof x==='number'?String(x).replace('.',','):String(x??'');
+  const safe=typeof x==='string'&&/^[\s]*[=+@\t\r-]/.test(s)?"'"+s:s;
+  return '"'+safe.replace(/"/g,'""')+'"';
+}).join(';')).join('\r\n');}
+function csvParse(text,forceSeparator){
+  text=text.replace(/^\uFEFF/,'');
+  const first=text.match(/^(?:sep=(.)\r?\n|[^\r\n]*)/i), firstLine=first[0];
+  const plain=firstLine.replace(/"(?:[^"]|"")*"/g,'');
+  const options=[';','\t',','].map(v=>[v,plain.split(v).length]).sort((a,b)=>b[1]-a[1]);
+  const sep=forceSeparator||first[1]||options[0][0];if(first[1])text=text.slice(firstLine.length);
+  const rows=[];let row=[], field='', quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='"'&&quoted&&text[i+1]==='"'){field+='"';i++;continue;}
+    if(c==='"'&&(quoted||field==='')){quoted=!quoted;continue;}
+    if(!quoted&&c===sep){row.push(field);field='';continue;}
+    if(!quoted&&(c==='\n'||c==='\r')){
+      if(c==='\r'&&text[i+1]==='\n')i++;
+      row.push(field);rows.push(row);row=[];field='';continue;
+    }
+    field+=c;
+  }
+  if(quoted)throw new Error('CSV contém aspas sem fechamento.');
+  row.push(field);rows.push(row);
+  return rows.filter(r=>r.some(v=>String(v).trim()));
+}
+const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let j=0;j<8;j++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+function crc(bytes){let n=0xffffffff;for(const b of bytes)n=(n>>>8)^crcTable[(n^b)&255];return (n^0xffffffff)>>>0;}
+function bytesJoin(parts){
+  const output=new Uint8Array(parts.reduce((n,b)=>n+b.length,0));let offset=0;
+  for(const part of parts){output.set(part,offset);offset+=part.length;}
+  return output;
+}
+function makeZip(entries){
+  const local=[], central=[];let offset=0, centralLength=0;
+  for(const [name,content] of entries){
+    const fn=encoder.encode(name), bytes=encoder.encode(content), checksum=crc(bytes);
+    const l=new Uint8Array(30), ld=new DataView(l.buffer);const c=new Uint8Array(46), cd=new DataView(c.buffer);
+    ld.setUint32(0,0x04034b50,true);ld.setUint16(4,20,true);ld.setUint16(12,33,true);ld.setUint32(14,checksum,true);ld.setUint32(18,bytes.length,true);ld.setUint32(22,bytes.length,true);ld.setUint16(26,fn.length,true);
+    cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(14,33,true);cd.setUint32(16,checksum,true);cd.setUint32(20,bytes.length,true);cd.setUint32(24,bytes.length,true);cd.setUint16(28,fn.length,true);cd.setUint32(42,offset,true);
+    local.push(l,fn,bytes);central.push(c,fn);offset+=l.length+fn.length+bytes.length;centralLength+=c.length+fn.length;
+  }
+  const e=new Uint8Array(22), ed=new DataView(e.buffer);
+  ed.setUint32(0,0x06054b50,true);ed.setUint16(8,entries.length,true);ed.setUint16(10,entries.length,true);ed.setUint32(12,centralLength,true);ed.setUint32(16,offset,true);
+  return bytesJoin([...local,...central,e]);
+}
+async function unzip(bytes){
+  const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  let end=bytes.length-22;
+  for(;end>=Math.max(0,bytes.length-65557);end--)if(d.getUint32(end,true)===0x06054b50&&end+22+d.getUint16(end+20,true)===bytes.length)break;
+  if(end<Math.max(0,bytes.length-65557))throw new Error('Arquivo XLSX/ZIP inválido.');
+  const count=d.getUint16(end+10,true), files={};let p=d.getUint32(end+16,true), expanded=0;
+  for(let i=0;i<count;i++){
+    if(d.getUint32(p,true)!==0x02014b50)throw new Error('Diretório XLSX inválido.');
+    const method=d.getUint16(p+10,true), sum=d.getUint32(p+16,true), size=d.getUint32(p+20,true), length=d.getUint32(p+24,true), n=d.getUint16(p+28,true);
+    const name=decoder.decode(bytes.subarray(p+46,p+46+n));const loc=d.getUint32(p+42,true);
+    p+=46+n+d.getUint16(p+30,true)+d.getUint16(p+32,true);
+    if(!/^(?:xl\/(?:worksheets\/[^/]+\.xml|workbook\.xml|sharedStrings\.xml|styles\.xml|_rels\/workbook\.xml\.rels))$/.test(name))continue;
+    if(d.getUint32(loc,true)!==0x04034b50)throw new Error('Estrutura XLSX inválida.');
+    const start=loc+30+d.getUint16(loc+26,true)+d.getUint16(loc+28,true);
+    expanded+=length;if(expanded>96e6||start+size>bytes.length)throw new Error('XLSX excede o limite de leitura ou está corrompido.');
+    let content=bytes.subarray(start,start+size);
+    if(method===8){
+      const reader=new Blob([content]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+      const chunks=[];let read=0;
+      try{while(true){const next=await reader.read();if(next.done)break;read+=next.value.length;if(read>length){await reader.cancel();throw new Error('Tamanho XLSX inválido.');}chunks.push(next.value);}}
+      finally{reader.releaseLock();}
+      content=bytesJoin(chunks);
+    }else if(method!==0)throw new Error('Compressão XLSX não suportada.');
+    if(content.length!==length||crc(content)!==sum)throw new Error('Falha de integridade no XLSX.');
+    files[name]=decoder.decode(content);
+  }
+  return files;
+}
+const xmlEsc=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const xmlHead='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const xns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const relns='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const pkgrel='http://schemas.openxmlformats.org/package/2006/relationships';
+function column(i){let s='';for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s;}
+function workbook(rows){
+  const xmlRows=rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((v,j)=>{
+    const loc=column(j)+(i+1);
+    return finite(v)?'<c r="'+loc+'"><v>'+v+'</v></c>':'<c r="'+loc+'" t="inlineStr"><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>';
+  }).join('')+'</row>').join('');
+  return makeZip([
+    ['[Content_Types].xml',xmlHead+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
+    ['_rels/.rels',xmlHead+'<Relationships xmlns="'+pkgrel+'"><Relationship Id="rId1" Type="'+relns+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',xmlHead+'<workbook xmlns="'+xns+'" xmlns:r="'+relns+'"><sheets><sheet name="ADS Intelligence" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels',xmlHead+'<Relationships xmlns="'+pkgrel+'"><Relationship Id="rId1" Type="'+relns+'/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
+    ['xl/worksheets/sheet1.xml',xmlHead+'<worksheet xmlns="'+xns+'"><sheetData>'+xmlRows+'</sheetData></worksheet>']
+  ]);
+}
+function xmlDoc(s){
+  const doc=new DOMParser().parseFromString(s,'application/xml');
+  if(doc.getElementsByTagName('parsererror').length)throw new Error('Arquivo XLSX contém XML inválido.');
+  return doc;
+}
+const byTag=(root,name)=>Array.from(root.getElementsByTagNameNS('*',name));
+async function readSheets(bytes){
+  const files=await unzip(bytes);
+  if(!files['xl/workbook.xml'])throw new Error('Pasta de trabalho XLSX inválida.');
+  const shared=files['xl/sharedStrings.xml']?byTag(xmlDoc(files['xl/sharedStrings.xml']),'si').map(si=>byTag(si,'t').map(t=>t.textContent).join('')):[];
+  const book=xmlDoc(files['xl/workbook.xml']);
+  const style=files['xl/styles.xml']?xmlDoc(files['xl/styles.xml']):null;
+  const customFormats=new Map(style?byTag(style,'numFmt').map(n=>[n.getAttribute('numFmtId'),n.getAttribute('formatCode')||'']):[]);
+  const styleList=style?byTag(style,'cellXfs')[0]:null;
+  const percentStyles=new Set();
+  if(styleList)Array.from(styleList.children).forEach((xf,i)=>{
+    const form=xf.getAttribute('numFmtId'), code=(customFormats.get(form)||'').replace(/"[^"]*"|\\./g,'');
+    if(form==='9'||form==='10'||code.includes('%'))percentStyles.add(i);
+  });
+  const date1904=['1','true'].includes(byTag(book,'workbookPr')[0]?.getAttribute('date1904'));
+  const rels=files['xl/_rels/workbook.xml.rels']?byTag(xmlDoc(files['xl/_rels/workbook.xml.rels']),'Relationship'):[];
+  const sheets=byTag(book,'sheet').map((sheet,index)=>{
+    const rel=rels.find(r=>r.getAttribute('Id')===sheet.getAttributeNS(relns,'id')||r.getAttribute('Id')===sheet.getAttribute('r:id'));
+    const target=rel?.getAttribute('Target'), path=target?.startsWith('/')?target.slice(1):'xl/'+(target??'worksheets/sheet'+(index+1)+'.xml');
+    if(!files[path])return null;
+    const rows=byTag(xmlDoc(files[path]),'row').map(row=>{
+      const values=[];
+      for(const cell of byTag(row,'c')){
+        const ref=cell.getAttribute('r')?.match(/^[A-Z]+/)?.[0]??'';
+        const idx=ref?[...ref].reduce((v,c)=>v*26+c.charCodeAt(0)-64,0)-1:values.length;
+        const raw=byTag(cell,'v')[0]?.textContent??'', type=cell.getAttribute('t');
+        const numeric=raw&&(!type||type==='n')&&Number.isFinite(Number(raw));
+        values[idx]=type==='s'?(shared[Number(raw)]??''):type==='inlineStr'?byTag(cell,'t').map(t=>t.textContent).join(''):numeric&&percentStyles.has(Number(cell.getAttribute('s')??0))?num(Number(raw)*100,10)+'%':numeric?Number(raw):raw;
+      }
+      return Array.from({length:values.length},(_,i)=>values[i]??'');
+    }).filter(r=>r.some(v=>v!==''));
+    return {name:sheet.getAttribute('name'),rows,date1904};
+  }).filter(s=>s?.rows.length);
+  if(!sheets.length)throw new Error('Nenhuma aba com dados no XLSX.');
+  return sheets;
+}
+function pdfFile(title,rows){
+  const cols=rows[0]?.length??1, wide=cols>5, width=wide?842:595, height=wide?595:842;
+  const limit=Math.floor((height-104)/24), padding=32;
+  const indexed=Array.from({length:cols},(_,i)=>i), first=rows[0]?.[0], fixed=['Posição','Data'].includes(first)&&cols>1?2:1;
+  const sections=cols<=9?[indexed]:Array.from({length:Math.ceil((cols-fixed)/(9-fixed))},(_,i)=>[...indexed.slice(0,fixed),...indexed.slice(fixed+i*(9-fixed),fixed+(i+1)*(9-fixed))]);
+  const text=(s,x,y,size=8)=>{
+    const encoded=String(s??'').replace(/[\u0100-\uffff]/g,c=>({'—':'-','·':'.','×':'x','’':"'",'…':'...'}[c]??'?')).replace(/[\r\n]+/g,' ');
+    return 'BT /F1 '+size+' Tf 1 0 0 1 '+x.toFixed(2)+' '+y+' Tm <'+[...encoded].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('')+'> Tj ET\n';
+  };
+  const format=v=>typeof v==='number'?num(v):String(v??'');
+  const pieces=(v,n)=>{
+    const raw=format(v);
+    if(raw.length<=n)return [raw];
+    const splitAt=raw.lastIndexOf(' ',n), marker=splitAt>n/2?splitAt:n;
+    const remainder=raw.slice(marker).trimStart();
+    return [raw.slice(0,marker),remainder.length>n?remainder.slice(0,n-3)+'...':remainder];
+  };
+  const objects=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'];
+  const pages=[], body=rows.slice(1);
+  for(let start=0;start<Math.max(1,body.length);start+=limit)for(const [section, columns] of sections.entries()){
+    const page=objects.length+1;pages.push(page+' 0 R');
+    const cw=(width-padding*2)/columns.length, maxCharacters=Math.max(8,Math.floor((cw-7)/4.4));
+    const items=[rows[0]??[],...body.slice(start,start+limit)];
+    const subtitle='ADS Intelligence  |  Página '+pages.length+(sections.length>1?'  |  Colunas '+(section+1)+' de '+sections.length:'');
+    let stream='0.09 0.16 0.25 rg\n'+text(title,padding,height-35,16)+text(subtitle,padding,height-52,9);
+    items.forEach((row,i)=>{
+      const y=height-76-i*24;
+      if(i===0)stream+='0.89 0.93 0.98 rg '+padding+' '+(y-13)+' '+(width-padding*2)+' 24 re f 0.09 0.16 0.25 rg\n';
+      columns.forEach((col,j)=>pieces(row[col],maxCharacters).forEach((part,l)=>{stream+=text(part,padding+j*cw+3,y-l*9);}));
+    });
+    objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+width+' '+height+'] /Resources << /Font << /F1 3 0 R >> >> /Contents '+(page+1)+' 0 R >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');
+  }
+  objects[1]='<< /Type /Pages /Kids ['+pages.join(' ')+'] /Count '+pages.length+' >>';
+  let file='%PDF-1.4\n';const offsets=[0];
+  objects.forEach((o,i)=>{offsets.push(file.length);file+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+  const xref=file.length;
+  file+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';
+  return file;
+}
+function exportRows(name,rows,format){
+  const base=norm(name).replace(/ /g,'-')+'-'+today();
+  if(format==='csv')return download(base+'.csv',csvText(rows),'text/csv;charset=utf-8');
+  if(format==='xlsx')return download(base+'.xlsx',workbook(rows),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  download(base+'.pdf',pdfFile(name,rows),'application/pdf');
+}
+
+const GROUPS=[
+  ['Principal',[['overview','Visão Geral','home'],['daily','Acompanhamento Diário','calendar'],['import','Importação de Dados','upload'],['decision','Central de Decisões','target']]],
+  ['Gestão de verba',[['plan','Planejamento Mensal','wallet'],['budget','Controle Orçamentário','budget']]],
+  ['Análises',[['compare','Comparativos','chart'],['monthly','Totalizador Mensal','file'],['channels','Marketplaces','shop'],['ranking','Ranking de Sellers','award']]],
+  ['Sistema',[['settings','Configurações','settings']]]
+];
+const PAGES=Object.fromEntries(GROUPS.flatMap(g=>g[1]).map(([k,n,i])=>[k,{name:n,icon:i}]));
+const DESCRIPTIONS={overview:'Desempenho, orçamento e pendências das suas operações de ADS.',daily:'Registre os resultados por operação e acompanhe a cobertura diária.',import:'Importe dados diários ou planejamento mensal por planilha.',decision:'Priorize operações com base no desempenho e no orçamento.',plan:'Defina orçamentos, metas e reservas por operação.',budget:'Acompanhe o saldo, o ritmo de gasto e a projeção de fechamento.',compare:'Compare períodos equivalentes e acompanhe a evolução dos indicadores.',monthly:'Consolide resultados, metas e fechamento do mês.',channels:'Compare canais e analise o desempenho dos sellers em cada marketplace.',ranking:'Compare o resultado e a eficiência dos sellers.',settings:'Gerencie cadastros, regras de cálculo e a base local.'};
+const ICONS={logo:'M3 18V6m0 12h18M6 14l4-4 4 2 5-7m-4 0h4v4',home:'M3 10l9-7 9 7v11h-6v-7H9v7H3z',calendar:'M4 5h16v16H4zm0 5h16M8 3v4m8-4v4',upload:'M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm0-5a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-5h.01',wallet:'M4 6l13-3v4M3 7h18v13H3zm12 4h6v5h-6zm2 2.5h.01',budget:'M3 12h7v8H3zm11-8h7v16h-7z',chart:'M3 4v16h18M6 15l4-5 4 2 6-7',file:'M6 3h8l4 4v14H6zm8 0v5h4M9 12h6m-6 4h6',shop:'M3 10l2-6h14l2 6M3 10v2c0 3 4 3 4 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 4 3 4 0v-2H3m2 5v5h14v-5m-9 5v-5h4v5',award:'M6 4h12v5a6 6 0 0 1-12 0zm0 2H3v2a4 4 0 0 0 3 4m12-6h3v2a4 4 0 0 1-3 4m-6 3v5m-5 0h10',settings:'M9 3h6l1 3 3 1 2 4-2 2v3l-4 3-3-1-3 1-4-3v-3l-2-2 2-4 3-1zm3 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',backup:'M4 3h13l3 3v15H4zm4 0v6h8V3M8 21v-7h8v7',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zm13 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0z',check:'M4 12l5 5L20 6',mouse:'M8 4l12 9-6 1-3 6z'};
+const icon=(name,size=17)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(ICONS[name]||ICONS.chart)+'"/></svg>';
+const FILTERS={s:[],c:[],period:'month',compare:'equivalent',day:'',month:'',from:'',to:'',prevFrom:'',prevTo:'',channel:'ml',status:'',metric:'sales',limit:'all',direction:'auto',analysisGroup:'seller'};
+let F={...FILTERS}, page='overview', tabsByPage={}, report=null, modalHandler=null, timer, importing=null, preview=null, previewFingerprint='', analysisCache=null;
+const btn=(label,action,cls='',data='')=>'<button type="button" class="btn '+cls+'" data-act="'+action+'" '+data+'>'+label+'</button>';
+const go=(label,dest,cls='')=>'<button type="button" class="btn '+cls+'" data-go="'+dest+'">'+label+'</button>';
+const empty=(title='Sem dados neste recorte',desc='')=>'<div class="empty"><strong>'+title+'</strong>'+(desc?'<span class="small">'+desc+'</span>':'')+'</div>';
+const notice=(body,type='')=>'<div class="notice '+type+'">'+body+'</div>';
+const tag=(name,type='')=>'<span class="tag '+type+'">'+esc(name)+'</span>';
+const statusType=s=>['Salvo','Saudável','Excelente','Oportunidade','Dentro','Fechado','Sem investimento confirmado','Válido','Autorizado'].includes(s)?'good':['Crítico','Risco financeiro','Acelerado','Orçamento excedido','Reserva em risco','Inválido','Baixo'].includes(s)?'bad':['Rascunho','Atenção','Dados incompletos','Pendente','Acima','Duplicado','Comprometido'].includes(s)?'warn':'info';
+const statusTag=s=>tag(s,statusType(s));
+const panel=(title,body,tools='',caption='')=>'<section class="panel"><div class="panel-head"><div><h2>'+title+'</h2>'+(caption?'<p class="muted small">'+caption+'</p>':'')+'</div>'+tools+'</div>'+body+'</section>';
+const opt=(v,n,selected)=>'<option value="'+esc(v)+'"'+(String(selected)===String(v)?' selected':'')+'>'+esc(n)+'</option>';
+const select=(options,value,attrs='')=>'<select '+attrs+'>'+options.map(([v,n])=>opt(v,n,value)).join('')+'</select>';
+const input=(value='',attrs='')=>'<input value="'+esc(value)+'" '+attrs+'>';
+const field=(label,content)=>'<label class="field"><span>'+label+'</span>'+content+'</label>';
+const fieldInput=(label,name,value='',attrs='')=>field(label,input(value,'name="'+name+'" '+attrs));
+const check=(label,attrs,checked=false)=>'<label class="check"><input type="checkbox" '+attrs+(checked?' checked':'')+'>'+label+'</label>';
+const formGrid=fields=>'<div class="form-grid">'+fields.join('')+'</div>';
+const box=(label,name,value='',attrs='')=>fieldInput(label,name,value,'inputmode="decimal" '+attrs);
+const operationOptions=(m,d=lastObservedDay(m))=>combinations({},monthStart(m),monthEnd(m)).filter(o=>S.plans[key(m,o.s.id,o.c.id)]).map(o=>[key(m,o.s.id,o.c.id),operationName(o.s.id,o.c.id)]);
+const planMonth=()=>F.month||monthOf(today()), day=()=>F.day||today();
+function toast(message){$('toast').textContent=message;clearTimeout(timer);timer=setTimeout(()=>{$('toast').textContent='';},4600);}
+function listTable(headers,rows,placeholder='Nenhum registro',cls=''){
+  if(!rows.length)return empty(placeholder);
+  return '<div class="table-wrap"><table class="'+cls+'"><thead><tr>'+headers.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+const resultTools=()=>'<div class="tools">'+btn('Personalizar','report-settings','tiny')+['xlsx','pdf','csv'].map(v=>btn(v.toUpperCase(),'export','tiny','data-format="'+v+'"')).join('')+'</div>';
+function reportOf(name,headers,rows){
+  const enabled=S.settings.reports[name];
+  const indices=enabled?headers.map((h,i)=>enabled.includes(h)?i:-1).filter(i=>i>=0):headers.map((h,i)=>i);
+  report={name,headers,rows:[indices.map(i=>headers[i]),...rows.map(row=>indices.map(i=>row[i]))]};
+}
+function multi(label,name,options){
+  const selected=F[name], title=selected.length===0?'Todos':selected.length===1?options.find(([v])=>v===selected[0])?.[1]??'1 selecionado':selected.length+' selecionados';
+  return '<div class="field"><span>'+label+'</span><details class="multi" data-multi="'+name+'"><summary>'+esc(title)+'</summary><div>'+btn('Limpar seleção','clear-filter','tiny','data-field="'+name+'"')+options.map(([v,n])=>check(esc(n),'data-filter-multi="'+name+'" value="'+esc(v)+'"',selected.includes(v))).join('')+'</div></details></div>';
+}
+const sellersOptions=()=>S.sellers.map(s=>[s.id,s.name]);
+const channelOptions=()=>CHANNELS.map(c=>[c.id,c.name]);
+const numField=(label,k,options,value=F[k])=>field(label,select(options,value,'data-filter="'+k+'"'));
+const timeField=(label,k,type,value)=>field(label,input(value,'type="'+type+'" data-filter="'+k+'"'));
+function filters(kind,extra=''){
+  const ops=multi('Seller','s',sellersOptions())+multi('Marketplace','c',channelOptions());
+  let time='';
+  if(kind==='day')time=timeField('Data','day','date',day())+numField('Canal da grade','channel',channelOptions(),dailyChannel())+numField('Status','dailyStatus',[['','Todos'],...['Pendente','Rascunho','Salvo','Sem investimento confirmado','Inválido','Inativo'].map(v=>[v,v])]);
+  if(kind==='month')time=timeField('Mês / ano','month','month',planMonth());
+  if(kind==='period')time=numField('Período','period',[['month','Mês'],['today','Hoje'],['yesterday','Ontem'],['7','Últimos 7 dias'],['15','Últimos 15 dias'],['30','Últimos 30 dias'],['week','Semana'],['year','Ano atual'],['custom','Personalizado']])+
+    (F.period==='month'?timeField('Mês / ano','month','month',planMonth()):'')+
+    (F.period==='custom'?timeField('De','from','date',F.from||monthStart(planMonth()))+timeField('Até','to','date',F.to||today()):'')+
+    numField('Comparar com','compare',[['equivalent','Período equivalente'],['previous','Período imediatamente anterior'],['custom','Intervalo personalizado']])+
+    (F.compare==='custom'?timeField('Anterior de','prevFrom','date',F.prevFrom||'')+timeField('Anterior até','prevTo','date',F.prevTo||''):'');
+  return '<div class="filters">'+ops+time+extra+'</div>';
+}
+function subTabs(items){
+  const current=tabsByPage[page]??items[0];
+  return ['<div class="tabs" role="tablist" aria-label="Seções">'+items.map(v=>'<button type="button" role="tab" aria-selected="'+(v===current)+'" data-tab="'+esc(v)+'">'+esc(v)+'</button>').join('')+'</div>',current];
+}
+function header(){
+  return '<div class="page-head"><div><h1>'+PAGES[page].name+'</h1><p>'+DESCRIPTIONS[page]+'</p></div>'+
+  (page==='overview'?'<div class="tools">'+go(icon('calendar')+' Lançar dados','daily','primary')+'</div>':'')+'</div>';
+}
+function layout(){
+  $('sidebar').innerHTML='<div class="brand"><div class="brand-mark">'+icon('logo',22)+'</div><div><strong>ADS Intelligence</strong><small>Gestão de mídia em marketplaces</small></div></div><nav class="nav" aria-label="Navegação principal">'+
+  GROUPS.map(([label,items])=>'<div class="nav-label">'+label+'</div>'+items.map(([k,n,i])=>'<button type="button" data-go="'+k+'" '+(k===page?'aria-current="page"':'')+'>'+icon(i)+esc(n)+'</button>').join('')).join('')+'</nav>'+
+  '<div class="sidebar-foot"><span>Armazenamento local</span><button type="button" data-act="backup" title="Baixar backup" aria-label="Baixar backup">'+icon('backup')+'</button></div>';
+  $('crumb').textContent=PAGES[page].name;
+  document.body.classList.toggle('comfortable',S.settings.density==='comfortable');
+}
+function render(keepMulti){
+  const compact=document.querySelector('.sidebar.open');
+  report=null;analysisCache=null;layout();
+  if(compact)$('sidebar').classList.add('open');
+  const views={overview,daily,import:importView,decision:decisionsView,plan:planView,budget:budgetView,compare:compareView,monthly:monthlyView,channels:channelsView,ranking:rankingView,settings:settingsView};
+  $('app').innerHTML=header()+views[page]();
+  $('app').setAttribute('aria-busy','false');
+  document.querySelectorAll('[data-chart]').forEach(canvas=>drawChart(canvas));
+  if(keepMulti)document.querySelector('[data-multi="'+keepMulti+'"]')?.setAttribute('open','');
+}
+function navigate(dest,overrides={}){
+  if(!PAGES[dest])return;
+  if(['plan','budget','monthly'].includes(dest)&&['overview','compare','channels','ranking','decision'].includes(page))F.month=monthOf(interval(F)[1]);
+  page=dest;Object.assign(F,overrides);
+  if(dest==='compare')tabsByPage.compare=comparisonTab(F.period);
+  $('sidebar').classList.remove('open');render();window.scrollTo(0,0);$('app').focus({preventScroll:true});saveFilters();
+}
+function saveFilters(){
+  if(!S.settings.remember)return;
+  const snapshot=structuredClone(F);
+  commit(data=>{data.filters=snapshot;}).catch(e=>{if(storageError) return;toast(e.message);});
+}
+function modal(title,content,handler,submit='Salvar'){
+  modalHandler=handler;
+  $('dialog').innerHTML='<form id="modal-form"><div class="panel-head"><h2>'+title+'</h2>'+btn('Fechar','close','tiny')+'</div>'+
+    '<div id="modal-error" role="alert"></div>'+content+
+    (handler?'<div class="form-actions"><button type="submit" class="btn primary">'+submit+'</button>'+btn('Cancelar','close')+'</div>':'')+'</form>';
+  if(!$('dialog').open)$('dialog').showModal();
+}
+function formResult(form){return Object.fromEntries(new FormData(form));}
+function requireReason(v){const text=String(v??'').trim();if(!text)throw new Error('Informe um motivo.');return text;}
+function metric(k,value,previous=null,dest='',label=METRICS[k],formatted=null,compareOk=true){
+  const maps={sales:'wallet',investment:'budget',roas:'chart',acos:'target',impressions:'eye',clicks:'mouse'};
+  const d=compareOk?delta(value,previous):null, trend=d===null?'':(COSTS.includes(k)?d<0:d>0)?'up':d===0?'':'down';
+  const hint=d!==null?(d>0?'+':'')+num(d)+'% vs. anterior':compareOk&&previous===0&&value>0?'Nova atividade':'';
+  const element=dest?'button':'div';
+  const text=formatted??fmt(k,value);
+  return '<'+element+' class="metric" '+(dest?'type="button" data-go="'+dest+'"':'')+'><span class="metric-top">'+esc(label)+'<span class="metric-icon">'+icon(maps[k]??'chart')+'</span></span><strong>'+esc(text)+'</strong><span class="delta '+trend+'">'+esc(hint)+'</span></'+element+'>';
+}
+function metrics(v,v0={},navigation=false,compareOk=true){
+  const primary=['sales','investment','roas','acos'], secondary=['impressions','clicks','ctr','cpc','cpm'], links={sales:'compare',investment:'budget',roas:'decision',acos:'decision'};
+  return '<div class="metrics">'+primary.map(k=>metric(k,v[k],v0[k],navigation?links[k]:'',METRICS[k],null,compareOk)).join('')+'</div>'+
+    '<div class="metrics secondary">'+secondary.map(k=>metric(k,v[k],v0[k],'',METRICS[k],null,compareOk)).join('')+'</div>';
+}
+function analysis(filter=F){
+  const [a,b]=interval(filter), [pa,pb]=comparison(filter,a,b), list=records(filter,a,b), prior=records(filter,pa,pb);
+  const cov=coverage(filter,a,b,list), previous=coverage(filter,pa,pb,prior);
+  const comparable=cov.value!==null&&previous.value!==null&&cov.value>=S.settings.coverage&&previous.value>=S.settings.coverage;
+  return {a,b,pa,pb,list,prior,v:totals(list),v0:totals(prior),cov,previous,comparable,ops:combinations(filter,a,b)};
+}
+function periodInvalid(A){return A.b<A.a||A.pb<A.pa;}
+const comparisonNotice=A=>!A.comparable?notice('Comparação de variação indisponível com a cobertura atual. Os totais abaixo refletem os registros disponíveis.','warn'):'';
+function foldGroups(list,selector){const groups=new Map();for(const r of list){const value=selector(r);if(!groups.has(value))groups.set(value,[]);groups.get(value).push(r);}return groups;}
+function chart(labels,series,keyMetric='sales'){
+  if(!series.some(s=>s.values.some(finite)))return '<div class="axis-empty">'+empty('Sem registros para exibir','Os lançamentos salvos aparecerão aqui.')+'</div>';
+  const payload={labels,series,keyMetric};
+  return '<canvas class="chart" role="img" aria-label="Gráfico de '+esc(METRICS[keyMetric]??keyMetric)+'" data-chart="'+esc(JSON.stringify(payload))+'"></canvas><div class="legend">'+series.map(s=>'<span><i class="swatch" style="--swatch:'+s.color+'"></i>'+esc(s.name)+'</span>').join('')+'</div>';
+}
+function drawChart(canvas){
+  const paint=()=>{
+    if(!canvas.isConnected)return;
+    const {labels,series,keyMetric}=JSON.parse(canvas.dataset.chart), w=canvas.clientWidth,h=canvas.clientHeight, r=window.devicePixelRatio||1;
+    if(!w||!h)return;
+    canvas.width=w*r;canvas.height=h*r;
+    const ctx=canvas.getContext('2d');ctx.scale(r,r);ctx.font='11px "Segoe UI",sans-serif';
+    const flat=series.flatMap(s=>s.values).filter(finite), max=Math.max(1,...flat), l=66,rt=w-13,t=12,b=h-25;
+    const x=i=>l+(rt-l)*(labels.length===1?.5:i/(labels.length-1)), y=v=>b-(b-t)*v/max;
+    ctx.textBaseline='middle';
+    for(let j=0;j<=4;j++){
+      const val=max*j/4,Y=y(val);ctx.strokeStyle='#e5ecf5';ctx.beginPath();ctx.moveTo(l,Y);ctx.lineTo(rt,Y);ctx.stroke();
+      ctx.textAlign='right';ctx.fillStyle='#52647d';const label=['sales','investment','cpc','cpm'].includes(keyMetric)?num(val/1000,1)+(val>=1000?' mil':''):num(val,1);
+      ctx.fillText(['sales','investment','cpc','cpm'].includes(keyMetric)&&val<1000?num(val,1):label,l-6,Y);
+    }
+    ctx.textAlign='center';
+    const step=Math.max(1,Math.ceil(labels.length/Math.max(2,Math.floor(w/76))));
+    labels.forEach((label,i)=>{if(i%step===0){ctx.fillStyle='#52647d';ctx.fillText(String(label).slice(0,10),x(i),b+15);}});
+    for(const s of series){
+      ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=2;let connected=false;ctx.beginPath();
+      s.values.forEach((v,i)=>{if(finite(v)){if(connected)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));connected=true;}else connected=false;});
+      ctx.stroke();
+      s.values.forEach((v,i)=>{if(finite(v)&&(s.values.length<45||!finite(s.values[i-1])&&!finite(s.values[i+1]))){ctx.beginPath();ctx.arc(x(i),y(v),2.6,0,Math.PI*2);ctx.fill();}});
+    }
+  };
+  paint();new ResizeObserver((_,observer)=>{if(canvas.isConnected)paint();else observer.disconnect();}).observe(canvas);
+}
+function timeSeries(list,a,b,k,mode='day',byChannel=true){
+  const years=rangeDays(a,b), resolution=years>90&&mode==='day'?'month':mode;
+  const slot=(d)=>resolution==='month'?monthOf(d):resolution==='week'?shift(d,-((dateOf(d).getDay()+6)%7)):d;
+  const slots=[...new Set(Array.from({length:Math.min(years,3670)},(_,i)=>slot(shift(a,i))))];
+  const groups=foldGroups(list,r=>slot(r.date));
+  const sets=byChannel?CHANNELS.filter(c=>!F.c.length||F.c.includes(c.id)):[{id:'all',name:METRICS[k]??k,color:'#2563eb'}];
+  return chart(slots.map(d=>d.length===7?monthBR(d):dateBR(d).slice(0,5)),sets.map(set=>({...set,values:slots.map(s=>totals((groups.get(s)||[]).filter(r=>set.id==='all'||r.c===set.id))[k])})),k);
+}
+function coverText(cov){return cov.n?num(cov.value,1)+'% de cobertura · '+num(cov.present,0)+' de '+num(cov.n,0)+' registros':'Sem operações vigentes no período';}
+function budgetRows(m=planMonth(), f=F, asOf=lastObservedDay(m)){
+  return combinations(f,monthStart(m),monthEnd(m)).filter(o=>o.expected||S.plans[key(m,o.s.id,o.c.id)]).map(o=>budgetFor(m,o.s.id,o.c.id,asOf));
+}
+const sum=(list,k)=>roundMoney(list.reduce((n,v)=>n+(v[k]??0),0));
+const amount=(n)=>finite(n)?brl(n):'—';
+const line=(label,value)=>'<div class="line-item"><span>'+label+'</span><strong>'+value+'</strong></div>';
+function overview(){
+  const A=analysis(), {a,b,list,v,v0,cov}=A;
+  if(periodInvalid(A))return filters('period')+notice('Confira a ordem das datas dos períodos.','warn');
+  const m=monthOf(b), budgets=budgetRows(m,F,minDate(b,today())), planned=budgets.filter(x=>x.plan);
+  const alert=budgets.filter(x=>['Orçamento excedido','Reserva em risco','Acelerado'].includes(x.status)).length;
+  const missing=Math.max(0,cov.n-cov.present), spend=sum(budgets,'spent'), total=sum(planned,'total');
+  const groups=foldGroups(list,r=>r.c), max=Math.max(0,...[...groups.values()].map(g=>totals(g).sales));
+  const chs=CHANNELS.filter(c=>!F.c.length||F.c.includes(c.id)).map(c=>{
+    const local=totals(groups.get(c.id)||[]), share=max>0?100*(local.sales??0)/max:0;
+    return '<div class="channel-line"><span><i class="swatch" style="--swatch:'+c.color+'"></i> '+c.name+'</span><span class="track"><i style="width:'+share+'%;background:'+c.color+'"></i></span><strong>'+fmt('sales',local.sales)+'</strong></div>';
+  }).join('');
+  const queue=decisionRows(A), opportunities=queue.filter(x=>x.group==='Oportunidade').length;
+  return filters('period')+metrics(v,v0,true,A.comparable)+
+    '<div class="grid">'+panel('Evolução de vendas ADS',timeSeries(list,a,b,'sales'),go('Comparativos','compare','tiny'),dateBR(a)+' a '+dateBR(b))+
+    panel('Vendas por marketplace',chs,go('Ver canais','channels','tiny'),'Receita atribuída no período')+'</div>'+
+    '<div class="grid equal">'+panel('Resumo orçamentário','<div class="line-list">'+line('Orçamento aprovado',planned.length?brl(total):'—')+line('Investimento realizado',budgets.some(x=>x.realized.count)?brl(spend):'—')+line('Saldo das operações planejadas',planned.length?brl(sum(planned,'balance')):'—')+line('Reserva livre',planned.length?brl(sum(planned,'free')):'—')+'</div>',go('Abrir orçamento','budget','tiny'),monthBR(m))+
+    panel('Alertas e pendências','<div class="line-list">'+line('Risco orçamentário',alert?tag(alert+' para revisar','bad'):tag('Sem alertas','good'))+line('Oportunidades',tag(String(opportunities),'info'))+line('Registros pendentes',tag(num(missing,0),missing?'warn':'good'))+line('Qualidade',esc(coverText(cov)))+'</div><div class="form-actions">'+go('Central de Decisões','decision','tiny')+go('Acompanhamento Diário','daily','tiny')+'</div>')+'</div>';
+}
+
+function dailyChannel(){return F.c.length&&!F.c.includes(F.channel)?F.c[0]:F.channel||'ml';}
+function dailyRaw(k,data=S){
+  if(data.drafts[k])return data.drafts[k];
+  const r=data.records[k];
+  if(!r)return {};
+  return Object.fromEntries([...INPUTS,'reserve','notes'].map(p=>[p,typeof r[p]==='number'?num(r[p],2):r[p]??'']));
+}
+function dailyState(s,c,d){
+  const k=key(d,s.id,c), saved=S.records[k], draft=S.drafts[k];
+  if(draft){
+    const touched=INPUTS.filter(p=>String(draft[p]??'').trim()).length;
+    if(touched===4&&validation(draft,s,c,d,!!saved).error)return 'Inválido';
+    if(INPUTS.some(p=>String(draft[p]??'').trim()&&(!validAmount(parseNumber(draft[p]))||['impressions','clicks'].includes(p)&&!Number.isInteger(parseNumber(draft[p])))))return 'Inválido';
+    return 'Rascunho';
+  }
+  if(saved)return saved.zero?'Sem investimento confirmado':'Salvo';
+  if(!active(s,c,d))return 'Inativo';
+  return 'Pendente';
+}
+function daily(){
+  const d=day(), c=dailyChannel(), blocked=isClosed(d)||d>today();
+  const all=coverage({s:F.s,c:F.c},d,d), channel=coverage({s:F.s,c},d,d);
+  const own=records({s:F.s,c},d,d), prev=shift(d,-7), past=records({s:F.s,c},prev,prev), prevCov=coverage({s:F.s,c},prev,prev,past);
+  const disable=blocked?' disabled':'';
+  const rows=combinations({s:F.s,c},d,d).filter(o=>!F.dailyStatus||dailyState(o.s,c,d)===F.dailyStatus).map(({s})=>{
+    const k=key(d,s.id,c), raw=dailyRaw(k), state=dailyState(s,c,d), off=blocked||state==='Inativo'?' disabled':'';
+    const cells=INPUTS.map(p=>'<td>'+input(raw[p],'inputmode="'+(['clicks','impressions'].includes(p)?'numeric':'decimal')+'" data-daily-field="'+p+'" aria-label="'+esc(METRICS[p]+' · '+s.name)+'"'+off)+'</td>');
+    const computed=validation(raw,s,c,d,!!S.records[k]), record=computed.value??S.records[k], stats=totals(record?[record]:[]);
+    const info=raw.notes||parseNumber(raw.reserve)>0;
+    return '<tr data-daily-row="'+k+'"><td><strong>'+esc(s.name)+'</strong></td>'+cells.join('')+'<td data-daily-kpis title="ACOS '+fmt('acos',stats.acos)+' · CTR '+fmt('ctr',stats.ctr)+' · CPC '+fmt('cpc',stats.cpc)+' · CPM '+fmt('cpm',stats.cpm)+'">'+fmt('roas',stats.roas)+'</td><td data-daily-status>'+statusTag(state)+'</td><td><div class="tools">'+btn(info?'Ver detalhes':'Detalhes','daily-notes','tiny','data-key="'+k+'"'+off)+
+      (state==='Salvo'||state==='Sem investimento confirmado'||!off?btn('Zerar campos','daily-zero','tiny','title="Preenche os quatro indicadores com zero para confirmação ao salvar" data-key="'+k+'"'+off):'')+
+      (S.drafts[k]?btn('Descartar rascunho','daily-discard','tiny','data-key="'+k+'"'+off):'')+'</div></td></tr>';
+  });
+  const table=rows.length?'<div class="table-wrap"><table id="daily-grid"><thead><tr><th>Seller</th>'+INPUTS.map(p=>'<th>'+METRICS[p]+'</th>').join('')+'<th>ROAS</th><th>Status</th><th>Registro</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>':empty('Nenhuma operação para o filtro');
+  const dailyTotals=totals(own), previous=totals(past);
+  const progress=CHANNELS.filter(ch=>!F.c.length||F.c.includes(ch.id)).map(ch=>line(ch.name,esc(coverText(coverage({s:F.s,c:ch.id},d,d))))).join('');
+  return filters('day')+(isClosed(d)?notice('Mês fechado. Os lançamentos permanecem disponíveis para consulta.','warn'):d>today()?notice('Lançamentos disponíveis até a data atual.','warn'):'')+
+    panel(channelName(c)+' · '+dateBR(d),table+'<div id="daily-errors" role="alert"></div>',
+    '<div class="tools">'+btn('Colar do Excel','daily-paste','tiny',disable)+go('Importar','import','tiny')+btn('Próximo canal','daily-next','tiny')+btn('Salvar lançamentos','daily-save','primary',disable)+'</div>','Os quatro campos são obrigatórios. Valores em edição são guardados como rascunho.')+
+    '<div class="grid equal">'+panel('Progresso geral',line('Geral',esc(coverText(all)))+progress)+panel('Totais do canal',line('Cobertura',esc(coverText(channel)))+
+    ['sales','investment','roas','acos','impressions','clicks','ctr','cpc','cpm'].map(k=>line(METRICS[k],fmt(k,dailyTotals[k])+(channel.value>=S.settings.coverage&&prevCov.value>=S.settings.coverage&&delta(dailyTotals[k],previous[k])!==null?' <small class="muted">('+num(delta(dailyTotals[k],previous[k]))+'%)</small>':''))).join(''),'','Comparação com '+dateBR(prev))+'</div>';
+}
+function dailyDraft(row, patch){
+  const k=row.dataset.dailyRow, [date,s,c]=split(k), prior=dailyRaw(k);
+  const visible=Object.fromEntries([...row.querySelectorAll('[data-daily-field]')].map(el=>[el.dataset.dailyField,el.value]));
+  const raw={...prior,...visible,...patch};
+  const seller=S.sellers.find(x=>x.id===s), validationResult=validation(raw,seller,c,date,!!S.records[k]);
+  const touched=INPUTS.filter(p=>String(raw[p]??'').trim()).length;
+  let state='Rascunho';
+  if(touched===4&&validationResult.error||INPUTS.some(p=>String(raw[p]??'').trim()&&(!validAmount(parseNumber(raw[p]))||['clicks','impressions'].includes(p)&&!Number.isInteger(parseNumber(raw[p])))))state='Inválido';
+  row.querySelector('[data-daily-status]').innerHTML=statusTag(state);
+  const stats=totals(validationResult.value?[validationResult.value]:[]);
+  const cell=row.querySelector('[data-daily-kpis]');
+  cell.textContent=fmt('roas',stats.roas);cell.title='ACOS '+fmt('acos',stats.acos)+' · CTR '+fmt('ctr',stats.ctr)+' · CPC '+fmt('cpc',stats.cpc)+' · CPM '+fmt('cpm',stats.cpm);
+  if(!row.querySelector('[data-act="daily-discard"]'))row.cells[row.cells.length-1].querySelector('.tools').insertAdjacentHTML('beforeend',btn('Descartar rascunho','daily-discard','tiny','data-key="'+k+'"'));
+  return commit(data=>{ensureOpen(date,data);if(!active(seller,c,date)&&!data.records[k])throw new Error('Operação inativa.');data.drafts[k]={...dailyRaw(k,data),...patch};});
+}
+async function saveDaily(){
+  await queue;
+  const d=day(), c=dailyChannel();
+  const entries=Object.entries(S.drafts).filter(([k])=>k.startsWith(d+'|')&&split(k)[2]===c&&(!F.s.length||F.s.includes(split(k)[1])));
+  if(!entries.length){toast('Nenhum rascunho para salvar nesta grade.');return;}
+  const valid=[], errors=[];
+  for(const [k,raw] of entries){
+    const [,sid,cid]=split(k), s=S.sellers.find(x=>x.id===sid);
+    const result=validation(raw,s,cid,d,!!S.records[k]);
+    const problem=result.error??reserveAllowed(result.value);
+    if(problem)errors.push(sellerName(sid)+': '+problem);
+    else valid.push([k,result.value]);
+  }
+  if(valid.length){
+    await commit(data=>{for(const [k,value] of valid) putDaily(data,k,value);});
+    render();
+  }
+  if(errors.length)$('daily-errors').innerHTML=notice(errors.map(esc).join('<br>'),'bad');
+  toast(valid.length+' lançamento(s) salvo(s)'+(errors.length?' · '+errors.length+' rascunho(s) para revisar.':'.'));
+}
+function dailyNotes(k){
+  const [d,s,c]=split(k), raw=dailyRaw(k);
+  modal('Detalhes · '+esc(sellerName(s)),box('Desse investimento, valor pago com reserva autorizada','reserve',raw.reserve??'')+
+    field('Observações','<textarea name="notes">'+esc(raw.notes??'')+'</textarea>'),async values=>{
+    const v=parseNumber(values.reserve);
+    if(v!==null&&!validAmount(v))throw new Error('Informe um valor de reserva não negativo.');
+    await commit(data=>{ensureOpen(d,data);data.drafts[k]={...dailyRaw(k,data),reserve:values.reserve,notes:values.notes};});
+  },'Salvar rascunho');
+}
+function pasteRows(text, targets, fields=INPUTS){
+  const rows=csvParse(text,text.includes('\t')?'\t':undefined);
+  if(!rows.length)throw new Error('Cole ao menos uma linha.');
+  if(rows.length>targets.length||rows.some(r=>r.length>fields.length))throw new Error('A colagem excede as linhas ou colunas disponíveis.');
+  return rows.map((r,i)=>[targets[i],Object.fromEntries(r.map((v,j)=>[fields[j],String(v)]))]);
+}
+async function applyDailyPaste(text,startRow,startField){
+  const rows=[...document.querySelectorAll('[data-daily-row]')].filter(row=>row.querySelector('input:not(:disabled)'));
+  const offset=startRow?rows.indexOf(startRow):0;
+  if(offset<0)throw new Error('Escolha uma operação disponível.');
+  const fields=INPUTS.slice(Math.max(0,INPUTS.indexOf(startField)));
+  const parsed=pasteRows(text,rows.slice(offset),fields);
+  await commit(data=>{
+    for(const [row,patch] of parsed){
+      const k=row.dataset.dailyRow;
+      ensureOpen(split(k)[0],data);data.drafts[k]={...dailyRaw(k,data),...patch};
+    }
+  });
+  return parsed.length;
+}
+function pasteModal(){
+  modal('Colar dados do Excel',notice('Cole quatro colunas nesta ordem: investimento, impressões, cliques e vendas ADS. Comece pelo primeiro seller visível na grade.','')+
+    field('Dados tabulados','<textarea name="paste" required rows="8"></textarea>'),async values=>{const n=await applyDailyPaste(values.paste);toast(n+' rascunho(s) guardado(s).');},'Criar rascunhos');
+}
+function planView(){
+  const m=planMonth(), [tabbar,tab]=subTabs(['Orçamentos','Calendário estratégico','Aportes adicionais','Visão consolidada','Histórico']), closed=isClosed(m);
+  const banner=closed?notice('Mês fechado. Consulte o planejamento ou reabra no Totalizador Mensal.','warn'):'';
+  let content='';
+  if(tab==='Orçamentos'){
+    const rows=combinations(F,monthStart(m),monthEnd(m)).map(({s,c,expected:days})=>{
+      const k=key(m,s.id,c.id), p=S.plans[k], disabled=closed||!days?' disabled':'';
+      const entry=(prop,value,label)=>input(value,'inputmode="decimal" data-plan-field="'+prop+'" aria-label="'+esc(label+' · '+s.name+' · '+c.name)+'"'+disabled);
+      return '<tr data-plan-row="'+k+'"><td>'+esc(s.name)+'</td><td>'+c.name+'</td><td>'+entry('budget',p?num(p.budget):'','Orçamento')+'</td><td>'+entry('reserve',num(p?.reserve??S.settings.reserve),'Reserva')+'</td><td>'+entry('goal',num(p?.goal??goal(s.id,c.id,m)),'Meta ROAS')+'</td><td>'+amount(p?.original)+'</td><td>'+amount(p?p.budget*(1-p.reserve/100)/rangeDays(monthStart(m),monthEnd(m)):null)+'</td><td>'+amount(p?p.budget*p.goal:null)+'</td><td>'+statusTag(p?'Planejado':days?'Pendente':'Inativo')+'</td></tr>';
+    }).join('');
+    const tools='<div class="tools">'+go('Importar','import','tiny')+btn('Replicar mês anterior','replicate','tiny',closed?'disabled':'')+btn('Salvar orçamentos','plan-save','primary',closed?'disabled':'')+'</div>';
+    content=panel('Orçamentos por operação',rows?'<div class="table-wrap"><table><thead><tr>'+['Seller','Marketplace','Orçamento (R$)','Reserva (%)','Meta ROAS','Original','Diário base','Meta de vendas','Status'].map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>':empty(),tools);
+  }
+  if(tab==='Calendário estratégico'){
+    const events=S.events.filter(e=>monthOf(e.start)===m&&e.allocations.some(a=>(!F.s.length||F.s.includes(split(a.k)[1]))&&(!F.c.length||F.c.includes(split(a.k)[2]))));
+    content=panel('Eventos e campanhas',listTable(['Evento','Período','Operações','Compromisso','Status',''],events.map(e=>[esc(e.name),dateBR(e.start)+' a '+dateBR(e.end),e.allocations.map(a=>esc(operationName(...split(a.k).slice(1)))+' · '+brl(a.amount)).join('<br>'),brl(sum(e.allocations,'amount')),statusTag(e.authorized?'Autorizado':'Comprometido'),e.authorized?'—':btn('Autorizar','authorize-event','tiny','data-id="'+e.id+'" '+(closed?'disabled':''))]),'Nenhum evento para o mês'),btn('Novo evento','event','primary',closed?'disabled':''));
+  }
+  if(tab==='Aportes adicionais'){
+    const rows=S.adjustments.filter(a=>split(a.k)[0]===m&&(!F.s.length||F.s.includes(split(a.k)[1]))&&(!F.c.length||F.c.includes(split(a.k)[2]))).map(a=>[dateBR(a.date),esc(operationName(...split(a.k).slice(1))),({reserve:'Reserva',operating:'Operacional',proportional:'Proporcional',release:'Liberação de reserva'})[a.dest],brl(a.amount),esc(a.reason)]);
+    content=panel('Aportes e liberações',listTable(['Data','Operação','Destino','Valor','Motivo'],rows),'<div class="tools">'+btn('Novo aporte','adjust','primary',closed?'disabled':'')+btn('Liberar reserva','release','',closed?'disabled':'')+'</div>');
+  }
+  if(tab==='Visão consolidada')content=budgetTable(budgetRows(m),'Planejamento consolidado');
+  if(tab==='Histórico'){
+    const rows=S.audit.filter(a=>['Planejamento','Aportes','Calendário','Importação'].includes(a.entity));
+    content=panel('Histórico de alterações',auditTable(rows));
+  }
+  return filters('month')+tabbar+banner+content;
+}
+async function savePlans(){
+  const rows=[...document.querySelectorAll('[data-plan-row]')], changes=[], issues=[];
+  for(const row of rows){
+    const [m,s,c]=split(row.dataset.planRow), fields=[...row.querySelectorAll('input:not(:disabled)')], raw=Object.fromEntries(fields.map(x=>[x.dataset.planField,x.value]));
+    if(!fields.length||(!raw.budget.trim()&&!S.plans[row.dataset.planRow]))continue;
+    const v=validatePlan(raw,S.sellers.find(x=>x.id===s),c,m), old=S.plans[row.dataset.planRow];
+    if(v.error)issues.push(operationName(s,c)+': '+v.error);
+    else if(!old||['budget','reserve','goal'].some(k=>v.value[k]!==old[k]))changes.push([row.dataset.planRow,v.value]);
+  }
+  if(issues.length)throw new Error(issues[0]+(issues.length>1?' Há mais '+(issues.length-1)+' pendência(s).':''));
+  if(!changes.length){toast('Nenhuma alteração no planejamento.');return;}
+  if(changes.some(([k])=>S.plans[k])&&!window.confirm('Confirmar a revisão dos orçamentos existentes? Os valores originais serão preservados no histórico.'))return;
+  await commit(data=>{for(const [k,value] of changes)putPlan(data,k,value);});
+  render();toast(changes.length+' orçamento(s) salvo(s).');
+}
+function replicate(){
+  const m=planMonth(), previous=monthShift(m,-1);
+  const candidates=Object.values(S.plans).filter(p=>p.m===previous&&!S.plans[key(m,p.s,p.c)]&&(!F.s.length||F.s.includes(p.s))&&(!F.c.length||F.c.includes(p.c))&&expected(S.sellers.find(s=>s.id===p.s),p.c,monthStart(m),monthEnd(m)));
+  if(!candidates.length){toast('Nenhum plano do mês anterior está disponível para replicação.');return;}
+  modal('Replicar de '+monthBR(previous),'<div class="stack">'+candidates.map(p=>check(esc(operationName(p.s,p.c))+' · '+brl(p.budget),'name="ops" value="'+key(m,p.s,p.c)+'"',true)).join('')+'</div>',async (_,form)=>{
+    const selected=new FormData(form).getAll('ops');
+    if(!selected.length)throw new Error('Selecione pelo menos uma operação.');
+    await commit(data=>{
+      for(const k of selected){
+        if(data.plans[k])throw new Error('Um plano já foi cadastrado para a operação.');
+        const [,s,c]=split(k), old=data.plans[key(previous,s,c)];
+        putPlan(data,k,{m,s,c,budget:old.budget,reserve:old.reserve,goal:old.goal});
+      }
+    });
+    toast(selected.length+' orçamento(s) replicado(s).');
+  },'Replicar selecionados');
+}
+function eventModal(){
+  const m=planMonth(), ops=operationOptions(m);
+  if(!ops.length){toast('Cadastre um orçamento para alocar a reserva.');return;}
+  modal('Novo evento estratégico',formGrid([fieldInput('Nome','name','','required maxlength="100"'),fieldInput('Início','start',monthStart(m),'type="date" required'),
+    fieldInput('Fim','end',monthStart(m),'type="date" required')])+check('Autorizar uso da reserva','name="authorized"')+
+    '<p class="muted small">Preencha o valor só nas operações participantes.</p>'+formGrid(ops.map(([k,n])=>box(esc(n),'allocate_'+k,'','placeholder="R$ 0,00"'))),async values=>{
+    const {start,end}=values,name=requireReason(values.name);
+    if(!isDate(start)||!isDate(end)||end<start||monthOf(start)!==m||monthOf(end)!==m)throw new Error('As datas precisam estar no mês e em ordem.');
+    const allocations=[];
+    for(const [k] of ops){const v=parseNumber(values['allocate_'+k]);if(v===0||v===null)continue;
+      if(!validAmount(v)||v<.005)throw new Error('Alocação inválida: '+operationName(...split(k).slice(1)));
+      const b=budgetFor(m,...split(k).slice(1),monthEnd(m));
+      const committed=S.events.flatMap(e=>e.allocations).filter(a=>a.k===k).reduce((sum,a)=>sum+a.amount,0);
+      if(roundMoney(v)>b.reserve-Math.max(committed,b.used)+.001)throw new Error('O valor excede a reserva disponível da operação.');
+      allocations.push({k,amount:roundMoney(v)});
+    }
+    if(!allocations.length)throw new Error('Informe uma alocação positiva.');
+    const event={id:id(),name,start,end,authorized:values.authorized==='on',allocations,created:now()};
+    await commit(data=>{ensureOpen(m,data);data.events.push(event);recordAudit(data,'Calendário','Incluiu',name,null,event);});
+  });
+}
+async function authorizeEvent(eid){
+  const event=S.events.find(e=>e.id===eid);
+  if(!event)return;
+  if(!window.confirm('Autorizar o uso da reserva para '+event.name+'?'))return;
+  await commit(data=>{
+    ensureOpen(event.start,data);const e=data.events.find(x=>x.id===eid), before={...e};e.authorized=true;recordAudit(data,'Calendário','Autorizou',e.name,before,e);
+  });
+  render();toast('Uso da reserva autorizado.');
+}
+function adjustmentModal(release=false){
+  const m=planMonth(), ops=operationOptions(m);
+  if(!ops.length){toast('Cadastre um orçamento primeiro.');return;}
+  modal(release?'Liberar reserva para operacional':'Adicionar aporte',formGrid([field('Operação',select(ops,'','name="op" required')),fieldInput('Data','date',lastObservedDay(m),'type="date" required'),box('Valor (R$)','amount','','required'),...(release?[]:[field('Destino',select([['operating','Operacional'],['reserve','Reserva'],['proportional','Proporcional']],'operating','name="dest"'))])])+fieldInput('Motivo','reason','','required')+
+    (release?check('Confirmo a autorização da liberação','name="approved" required'):''),
+    async values=>{
+      const n=parseNumber(values.amount), reason=requireReason(values.reason), [month,s,c]=split(values.op);
+      if(!validAmount(n)||n<.005||!isDate(values.date)||monthOf(values.date)!==m||month!==m||values.date>today())throw new Error('Informe valor positivo e data válida dentro do mês até hoje.');
+      if(release&&values.approved!=='on')throw new Error('Confirme a autorização.');
+      if(release){
+        const b=budgetFor(m,s,c,values.date);
+        const committed=S.events.filter(e=>e.end>=values.date).flatMap(e=>e.allocations).filter(a=>a.k===values.op).reduce((sum,a)=>sum+a.amount,0);
+        if(b.missing)throw new Error('Complete os dados diários antes da liberação.');
+        if(roundMoney(n)>b.reserveBalance-committed+.001)throw new Error('Valor excede a reserva livre.');
+      }
+      const a={id:id(),k:values.op,date:values.date,type:release?'release':'add',dest:release?'release':values.dest,amount:roundMoney(n),reason,created:now()};
+      await commit(data=>{ensureOpen(m,data);data.adjustments.push(a);recordAudit(data,'Aportes',release?'Liberou reserva':'Adicionou aporte',operationName(s,c)+' · '+reason,null,a);});
+    });
+}
+function budgetTable(values,title='Orçamento por operação'){
+  const rows=values.map(b=>[esc(sellerName(b.s)),channelName(b.c),amount(b.plan?b.original:null),amount(b.plan?b.adjustmentsTotal:null),amount(b.plan?b.total:null),amount(b.realized.count?b.spent:null),amount(b.plan?b.balance:null),amount(b.plan?b.operatingBalance:null),amount(b.plan?b.free:null),amount(b.plan?b.ideal:null),statusTag(b.status),btn('Detalhes','budget-detail','tiny','data-key="'+b.k+'"')]);
+  return panel(title,listTable(['Seller','Marketplace','Orçamento','Aportes','Aprovado','Realizado','Saldo total','Saldo operacional','Reserva livre','Ideal/dia','Status',''],rows));
+}
+function budgetView(){
+  const m=planMonth(), all=budgetRows(m), order=F.budgetOrder??'priority';
+  const priorities=['Orçamento excedido','Reserva em risco','Acelerado','Dados incompletos','Acima','Dentro','Abaixo','Muito abaixo','Sem planejamento'];
+  const rows=[...all].sort((a,b)=>order==='spend'?b.spent-a.spent:order==='ideal'?(b.ideal??-1)-(a.ideal??-1):order==='sales'?(b.realized.sales??-1)-(a.realized.sales??-1):priorities.indexOf(a.status)-priorities.indexOf(b.status));
+  const plans=all.filter(b=>b.plan), cov=coverage(F,monthStart(m),lastObservedDay(m)), actual=all.some(b=>b.realized.count);
+  const totalMetrics=[['Orçamento aprovado',plans.length?sum(plans,'total'):null],['Realizado',actual?sum(all,'spent'):null],['Saldo dos planos',plans.length?sum(plans,'balance'):null],['Reserva livre',plans.length?sum(plans,'free'):null]];
+  const asOf=lastObservedDay(m), len=rangeDays(monthStart(m),monthEnd(m));
+  const labels=Array.from({length:len},(_,i)=>String(i+1));
+  const dates=labels.map((_,i)=>shift(monthStart(m),i));
+  const monthRows=records(F,monthStart(m),asOf), groups=foldGroups(monthRows,r=>r.date);
+  let seen=false, running=0;
+  const actualSeries=dates.map(d=>{if(d>asOf)return null;const dayRows=groups.get(d)||[];if(dayRows.length){running+=totals(dayRows).investment;seen=true;}return seen&&dayRows.length?running:null;});
+  const planSeries=dates.map(d=>plans.length?sum(plans.map(b=>budgetFor(m,b.s,b.c,d,[])),'planned'):null);
+  const channelSummaries=CHANNELS.filter(c=>!F.c.length||F.c.includes(c.id)).map(c=>{
+    const local=all.filter(r=>r.c===c.id), valid=local.filter(r=>r.plan);
+    return [esc(c.name),amount(valid.length?sum(valid,'total'):null),amount(local.some(b=>b.realized.count)?sum(local,'spent'):null),amount(valid.length?sum(valid,'operatingBalance'):null),amount(valid.length?sum(valid,'free'):null),amount(valid.some(x=>finite(x.ideal))?sum(valid,'ideal'):null)];
+  });
+  const risk=all.filter(b=>['Orçamento excedido','Reserva em risco','Acelerado'].includes(b.status)).length;
+  const projections=[['Ritmo atual','rhythm'],['Ritmo ideal','projectedIdeal'],['Estratégico','strategic']].map(([label,k])=>line(label,plans.length&&plans.every(b=>finite(b[k]))?brl(sum(plans,k)):'—')).join('');
+  return filters('month',numField('Ordenação','budgetOrder',[['priority','Prioridade'],['spend','Investimento'],['ideal','Ideal diário'],['sales','Vendas ADS']],order))+
+    '<div class="metrics">'+totalMetrics.map(([label,value])=>metric('investment',value,null,'',label)).join('')+'</div>'+
+    '<div class="grid">'+panel('Planejado versus realizado',chart(labels,[{name:'Planejado',color:'#93a4bc',values:planSeries},{name:'Realizado',color:'#2563eb',values:actualSeries}],'investment'),'','Acumulado diário do mês')+
+    panel('Projeção de fechamento',projections+line('Riscos financeiros',risk?tag(String(risk),'bad'):tag('Sem alertas','good'))+line('Qualidade',esc(coverText(cov)))+line('Reserva utilizada',amount(plans.length?sum(plans,'used'):null))+line('Reserva comprometida',amount(plans.length?sum(plans,'committed'):null)),go('Ver decisões','decision','tiny'))+'</div>'+
+    budgetTable(rows)+panel('Comparativo entre marketplaces',listTable(['Marketplace','Aprovado','Realizado','Saldo operacional','Reserva livre','Ideal/dia'],channelSummaries));
+}
+function budgetDetail(k){
+  const [m,s,c]=split(k), b=budgetFor(m,s,c);
+  const snapshot=b.plan?'<div class="grid equal"><div>'+line('Orçamento original',brl(b.original))+line('Aportes',brl(b.adjustmentsTotal))+line('Operacional aprovado',brl(b.operating))+line('Realizado operacional',brl(b.operatingSpent))+line('Ideal diário',amount(b.ideal))+line('Dias restantes no cálculo',num(b.remaining))+line('Último dia completo',b.completeThrough>=monthStart(m)?dateBR(b.completeThrough):'—')+'</div><div>'+
+    line('Reserva autorizada no mês',brl(b.reserve))+line('Reserva usada',brl(b.used))+line('Reserva comprometida',brl(b.committed))+line('Reserva livre',brl(b.free))+line('Projeção no ritmo atual',amount(b.rhythm))+line('Projeção ideal',amount(b.projectedIdeal))+line('Projeção estratégica',amount(b.strategic))+'</div></div>':notice('Cadastre um planejamento para calcular saldos e projeções.','warn');
+  const list=records({s,c},monthStart(m),lastObservedDay(m)), grouped=foldGroups(list,r=>r.date);
+  const days=[...grouped.keys()].sort();
+  const history=days.map(d=>{
+    const v=budgetFor(m,s,c,d,list.filter(r=>r.date<=d));
+    return [dateBR(d),amount(v.planned),amount(v.spent),amount(v.operatingBalance),amount(v.missing?null:v.ideal),statusTag(v.status)];
+  });
+  modal(esc(operationName(s,c)),snapshot+'<h3>Histórico diário calculado</h3>'+listTable(['Data','Planejado','Realizado','Saldo operacional','Ideal/dia','Situação'],history)+
+    '<div class="form-actions">'+btn('Simular investimento','sim','primary','data-key="'+k+'"')+'</div>',null);
+}
+function simModal(k){
+  const [m,s,c]=split(k), title=k?esc(operationName(s,c)):'Recorte selecionado';
+  modal('Simulador · '+title,formGrid([box('Investimento adicional (R$)','additional','','required'),box('Fator de eficiência marginal (%)','factor','100','required')])+
+    '<div id="sim-output" aria-live="polite" class="form-actions"></div>',async values=>{
+    const extra=parseNumber(values.additional), factor=parseNumber(values.factor);
+    if(!validAmount(extra)||!validAmount(factor)||factor>1000)throw new Error('Informe um gasto não negativo e fator entre 0 e 1.000%.');
+    const b=k?budgetFor(m,s,c):null, A=k?null:analysis(), v=b?b.realized:A.v;
+    const budgets=b?[b]:budgetRows(monthOf(A.b)), hasPlan=budgets.some(x=>x.plan), safe=b?b.operatingBalance:sum(budgets.filter(x=>x.plan),'operatingBalance');
+    const risk=hasPlan&&extra>Math.max(0,safe);
+    const marginal=v.roas===null?null:v.roas*factor/100, additional=marginal===null?null:marginal*extra;
+    const projected=additional===null?null:divide(v.sales+additional,v.investment+extra);
+    $('sim-output').innerHTML='<div style="width:100%">'+line('Vendas ADS adicionais',amount(additional))+line('ROAS marginal',fmt('roas',marginal))+line('ROAS final estimado',fmt('roas',projected))+
+      (risk?notice('O valor supera o saldo operacional autorizado.','warn'):!hasPlan?notice('Saldo autorizado indisponível.','warn'):!b?notice('O saldo consolidado exige validação dos limites de cada operação.',''):'')+'</div>';
+    return false;
+  },'Calcular');
+}
+
+const ALIASES={
+  date:['data','dia','date','periodo','data relatorio'],
+  m:['mes','mes ano','competencia','month','periodo'],
+  s:['seller','loja','conta','vendedor','nome da loja'],
+  c:['marketplace','canal','plataforma','site'],
+  investment:['investimento','gasto','custo','custo ads','despesa','spend','cost','ad spend','total spend','investimento ads'],
+  impressions:['impressoes','impressions','exibicoes','visualizacoes do anuncio'],
+  clicks:['cliques','clicks','cliques do anuncio'],
+  sales:['vendas ads','receita ads','receita atribuida','receita total ads','receita atribuida total','vendas atribuidas','ad revenue','ad sales','gmv ads','valor total atribuido'],
+  direct:['receita direta','receita ads direta','vendas diretas ads','vendas diretas','direct sales','gmv direto'],
+  assisted:['receita assistida','receita ads assistida','vendas assistidas ads','vendas assistidas','assisted sales','gmv indireto'],
+  budget:['orcamento','orcamento aprovado','verba','budget','orcamento original'],
+  reserve:['reserva','reserva percentual','percentual reserva','reserva estrategica'],
+  goal:['meta roas','roas meta','objetivo roas','roas target'],
+};
+const IMPORT_LABELS={date:'Data',m:'Mês',s:'Seller',c:'Marketplace',investment:'Investimento',impressions:'Impressões',clicks:'Cliques',sales:'Vendas ADS (total)',direct:'Receita ADS direta',assisted:'Receita ADS assistida',budget:'Orçamento',reserve:'Reserva %',goal:'Meta ROAS'};
+const DAILY_HEADER=['Data','Seller','Marketplace','Investimento','Impressões','Cliques','Vendas ADS'];
+const MONTH_HEADER=['Mês','Seller','Marketplace','Orçamento','Reserva %','Meta ROAS'];
+const channelAliases={ml:['ml','meli','mercadolivre','mercado livre ads','mercado ads'],sh:['sh','shopee ads'],mg:['mg','magalu ads','magazine luiza'],mm:['mm','madeira madeira','madeiramadeira ads']};
+function findSeller(s){
+  const n=norm(s);
+  if(!n)return null;
+  if(S.sellers.some(x=>x.id===s))return S.sellers.find(x=>x.id===s);
+  const selection=S.sellers.filter(x=>[x.name,...x.aliases].some(v=>norm(v)===n));
+  return selection.length===1?selection[0]:null;
+}
+function findChannel(s){
+  const n=norm(s);
+  return CHANNELS.find(c=>c.id===s||n===norm(c.name)||channelAliases[c.id].includes(n))?.id;
+}
+function importDate(raw,monthly=false,date1904=false){
+  if(typeof raw==='number'&&Number.isFinite(raw)&&raw>=0&&raw<2950000){
+    if(!date1904&&raw===60)return '';
+    const base=date1904?'1904-01-01':raw<60?'1899-12-31':'1899-12-30';
+    const d=shift(base,Math.floor(raw));return monthly?monthOf(d):d;
+  }
+  const text=String(raw??'').trim();
+  const br=text.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+  const iso=text.match(/^(\d{4}-\d\d-\d\d)(?:[T ].*)?$/);
+  const mm=text.match(/^(\d{1,2})[\/-](\d{4})$/);
+  let d=br?[br[3],br[2].padStart(2,'0'),br[1].padStart(2,'0')].join('-'):iso?.[1]??'';
+  if(monthly){
+    if(mm)d=mm[2]+'-'+mm[1].padStart(2,'0')+'-01';
+    else if(/^\d{4}-\d\d$/.test(text))d=text+'-01';
+    return isDate(d)?monthOf(d):'';
+  }
+  return isDate(d)?d:'';
+}
+function supportedFields(kind){return kind==='plans'?['m','s','c','budget','reserve','goal']:['date','s','c','investment','impressions','clicks','sales','direct','assisted'];}
+function detectHeader(rows){
+  let best=[0,-1];
+  rows.slice(0,20).forEach((row,i)=>{
+    const score=row.filter(v=>Object.values(ALIASES).some(a=>a.includes(norm(v)))).length;
+    if(score>best[1])best=[i,score];
+  });
+  return best[0];
+}
+function applyMapping(file,kind='auto'){
+  const headers=file.rows[file.header]??[], normHeaders=headers.map(norm);
+  const guess=kind==='auto'?(normHeaders.some(h=>ALIASES.budget.includes(h))?'plans':'records'):kind;
+  file.kind=guess;
+  const saved=S.settings.mappings[(file.channel||'all')+'|'+guess]??{};
+  file.map=Object.fromEntries(supportedFields(guess).map(k=>{
+    const choices=(Array.isArray(saved[k])?saved[k]:[]).map(norm);
+    const custom=normHeaders.findIndex(v=>v&&choices.includes(v));
+    const auto=normHeaders.findIndex(v=>v&&ALIASES[k].includes(v));
+    return [k,custom>=0?custom:auto];
+  }));
+}
+async function loadImport(fileList){
+  const list=[...fileList];
+  if(!list.length)return;
+  importing={files:[],duplicate:'skip',errors:[]};preview=null;
+  for(const file of list){
+    try{
+      if(file.size>60e6)throw new Error('Arquivo maior que 60 MB.');
+      const bytes=new Uint8Array(await file.arrayBuffer());
+      let sheets=[];
+      if(/\.xlsx$/i.test(file.name))sheets=await readSheets(bytes);
+      else if(/\.csv$/i.test(file.name)){
+        let content=decoder.decode(bytes);
+        if(content.includes('\ufffd'))content=new TextDecoder('windows-1252').decode(bytes);
+        sheets=[{name:'',rows:csvParse(content)}];
+      }else throw new Error('Selecione CSV ou XLSX.');
+      for(const sheet of sheets){
+        if(!sheet.rows.length)throw new Error('Arquivo sem linhas.');
+        const fileData={name:file.name+(sheet.name?' · '+sheet.name:''),rows:sheet.rows,date1904:!!sheet.date1904,header:detectHeader(sheet.rows),seller:F.s.length===1?F.s[0]:'',channel:F.c.length===1?F.c[0]:'',defaults:false,mmSplit:false};
+        applyMapping(fileData);importing.files.push(fileData);
+      }
+    }catch(error){importing.errors.push(file.name+': '+error.message);}
+  }
+  render();
+}
+function importView(){
+  const upload=panel('Selecionar planilhas',field('Arquivos CSV ou XLSX',input('','id="import-files" type="file" accept=".csv,.xlsx" multiple'))+
+    '<p class="muted small">Importe dias anteriores e planejamentos. Cada aba do XLSX pode ter um mapeamento próprio.</p>'+
+    (importing?.errors.length?notice(importing.errors.map(esc).join('<br>'),'bad'):''),
+    '<div class="tools">'+btn('Modelo diário CSV','template','tiny','data-type="records" data-format="csv"')+btn('Modelo diário XLSX','template','tiny','data-type="records" data-format="xlsx"')+
+    btn('Modelo mensal CSV','template','tiny','data-type="plans" data-format="csv"')+btn('Modelo mensal XLSX','template','tiny','data-type="plans" data-format="xlsx"')+'</div>');
+  const config=importing?.files.map((file,i)=>{
+    const data='data-import-index="'+i+'" ', headers=file.rows[file.header]??[];
+    const options=[[-1,'Sem mapeamento'],...headers.map((h,index)=>[index,column(index)+' · '+(h||'(sem título)')])];
+    const fields=supportedFields(file.kind);
+    return panel(esc(file.name),formGrid([
+      field('Tipo',select([['records','Lançamentos diários'],['plans','Planejamento mensal']],file.kind,data+'data-import-prop="kind"')),
+      field('Linha de cabeçalho',input(file.header+1,data+'data-import-prop="header" type="number" min="1" max="'+file.rows.length+'"')),
+      field('Seller quando ausente',select([['','Selecionar…'],...sellersOptions()],file.seller,data+'data-import-prop="seller"')),
+      field('Marketplace quando ausente',select([['','Selecionar…'],...channelOptions()],file.channel,data+'data-import-prop="channel"')),
+    ])+'<div class="form-actions">'+(file.kind==='plans'?check('Usar reserva e meta padrão quando ausentes',data+'data-import-prop="defaults"',file.defaults):check('MadeiraMadeira: receitas direta e assistida distintas',data+'data-import-prop="mmSplit"',file.mmSplit))+'</div>'+
+    '<div class="form-actions"></div>'+formGrid(fields.map(k=>field(IMPORT_LABELS[k],select(options,file.map[k],data+'data-import-column="'+k+'"')))),btn('Salvar mapeamento','map-save','tiny','data-index="'+i+'"'),num(file.rows.length-file.header-1,0)+' linha(s) após o cabeçalho');
+  }).join('')??'';
+  const tools=importing?.files.length?panel('Revisar antes de gravar',formGrid([field('Chaves existentes',select([['skip','Ignorar existentes'],['update','Atualizar explicitamente']],importing.duplicate,'id="import-duplicate"'))]),btn('Gerar prévia','import-preview','primary')):'';
+  const result=preview?importPreviewView():'';
+  const history=panel('Histórico de lotes',listTable(['Data','Arquivos / abas','Importados','Ignorados','Com erro','Status',''],S.batches.map(b=>[
+    esc(new Date(b.date).toLocaleString('pt-BR')),esc(b.names.join(' · ')),num(b.items.length,0),num(b.skipped,0),num(b.errors,0),statusTag(b.undone?'Desfeito':'Salvo'),
+    b.undone?'—':btn('Desfazer lote','import-undo','tiny danger','data-id="'+b.id+'"')
+  ]),'Nenhum lote concluído'));
+  return upload+config+tools+result+history;
+}
+function prepareImport(){
+  const set=new Set(), result=[];
+  for(const f of importing.files){
+    const value=(row,k)=>row[f.map[k]];
+    for(let j=f.header+1;j<f.rows.length;j++){
+      const row=f.rows[j], lineNumber=j+1;
+      if(!row.some(v=>String(v).trim()))continue;
+      let r,error='',k='',date='',label='';
+      const sourceSeller=value(row,'s'), sourceChannel=value(row,'c');
+      const s=findSeller(String(sourceSeller??'').trim()?sourceSeller:f.seller);
+      const c=findChannel(String(sourceChannel??'').trim()?sourceChannel:f.channel);
+      if(!s||!c)error='Seller ou marketplace ausente, ambíguo ou não cadastrado.';
+      else{
+        date=importDate(value(row,f.kind==='plans'?'m':'date'),f.kind==='plans',f.date1904);k=key(date,s.id,c);label=operationName(s.id,c);
+        if(f.kind==='plans'){
+          const reserve=value(row,'reserve'), target=value(row,'goal');
+          r=validatePlan({budget:value(row,'budget'),reserve:(reserve===undefined||reserve==='')&&f.defaults?S.settings.reserve:reserve,
+            goal:(target===undefined||target==='')&&f.defaults?goal(s.id,c,date):target},s,c,date);
+        }else{
+          let sales=value(row,'sales');
+          if((sales===''||sales===undefined)&&f.mmSplit&&c==='mm'){
+            const read=v=>typeof v==='number'?v:parseNumber(v), d=read(value(row,'direct')), a=read(value(row,'assisted'));
+            if(validAmount(d)&&validAmount(a))sales=roundMoney(d+a);
+          }
+          const before=S.records[k];
+          r=validation({investment:value(row,'investment'),impressions:value(row,'impressions'),clicks:value(row,'clicks'),sales,reserve:before?.reserve??0,notes:before?.notes??''},s,c,date,!!before);
+        }
+        error=r.error??'';
+      }
+      const collection=f.kind, composite=collection+'|'+k, repeated=!error&&set.has(composite);
+      const old=!error?S[collection][k]:null;
+      if(!error&&!repeated)set.add(composite);
+      if(repeated)error='Chave repetida neste envio. Revise o arquivo; só a primeira linha válida será considerada.';
+      const state=error?'Inválido':old?'Duplicado':'Válido';
+      result.push({file:f.name,line:lineNumber,collection,k,date,label,error,state,old:old?.version??null,apply:!error&&(!old||importing.duplicate==='update'),value:r?.value});
+    }
+  }
+  preview=result;previewFingerprint=JSON.stringify(importing.files.map(f=>[f.name,f.kind,f.header,f.map,f.seller,f.channel,f.defaults,f.mmSplit]))+'|'+importing.duplicate;
+}
+function importPreviewView(){
+  const count=preview.filter(r=>r.apply).length, errors=preview.filter(r=>r.error).length, dup=preview.filter(r=>r.state==='Duplicado').length;
+  const first=[...preview.filter(r=>r.error),...preview.filter(r=>!r.error)].slice(0,120);
+  const reportRows=preview.map(r=>[r.file,r.line,r.date,r.label,r.state,r.error,r.apply?'Gravar':'Ignorar']);
+  const items=first.map(r=>[esc(r.file),num(r.line,0),esc(r.date.length===7?monthBR(r.date):dateBR(r.date)),esc(r.label),statusTag(r.state),esc(r.error||(r.apply?(r.old?'Atualizar registro':'Criar registro'):'Ignorar existente'))]);
+  importing.previewExport=reportRows;
+  return panel('Prévia da importação',notice(num(count,0)+' para gravar · '+num(errors,0)+' com erro · '+num(dup,0)+' existentes'+(preview.length>120?' · Primeiras 120 linhas exibidas.':'')+(count&&importing.duplicate==='update'?' · A confirmação aplica as atualizações indicadas.':''))+
+    listTable(['Arquivo / aba','Linha','Data / mês','Operação','Status','Resultado'],items,'Nenhuma linha para processar'),'<div class="tools">'+btn('Baixar prévia CSV','import-preview-export','tiny')+btn('Confirmar importação','import-commit','primary',count?'':'disabled')+'</div>');
+}
+async function confirmImport(){
+  if(!preview)return;
+  const fingerprint=JSON.stringify(importing.files.map(f=>[f.name,f.kind,f.header,f.map,f.seller,f.channel,f.defaults,f.mmSplit]))+'|'+importing.duplicate;
+  if(fingerprint!==previewFingerprint)throw new Error('O mapeamento mudou. Gere outra prévia.');
+  const changes=preview.filter(r=>r.apply);
+  if(!changes.length)return;
+  const batch={id:id(),date:now(),names:importing.files.map(f=>f.name),mapping:importing.files.map(f=>({name:f.name,map:f.map,header:f.header,kind:f.kind})),items:[],errors:preview.filter(r=>r.error).length,skipped:preview.filter(r=>!r.error&&!r.apply).length};
+  await commit(data=>{
+    for(const r of changes){
+      const before=data[r.collection][r.k]??null;
+      if((before?.version??null)!==r.old)throw new Error('Há registros alterados após a prévia. Gere outra prévia.');
+      if(r.collection==='records'&&data.drafts[r.k])throw new Error('Há um rascunho em '+r.label+' · '+dateBR(r.date)+'. Salve ou descarte o rascunho antes de importar.');
+      const after=r.collection==='plans'?putPlan(data,r.k,r.value,batch.id):putDaily(data,r.k,r.value,'planilha',batch.id);
+      batch.items.push({collection:r.collection,k:r.k,before,after:after.version});
+    }
+    data.batches.unshift(batch);
+    recordAudit(data,'Importação','Salvou lote',batch.names.join(' · '),null,{id:batch.id,count:changes.length});
+  });
+  importing=null;preview=null;render();toast(num(changes.length,0)+' registro(s) importado(s).');
+}
+async function undoImport(idValue){
+  const batch=S.batches.find(b=>b.id===idValue);
+  if(!batch||batch.undone)return;
+  if(!window.confirm('Desfazer '+batch.items.length+' alteração(ões) deste lote?'))return;
+  await commit(data=>{
+    for(const item of batch.items){
+      ensureOpen(split(item.k)[0],data);
+      if(data[item.collection][item.k]?.version!==item.after||data.drafts[item.k])throw new Error('Há alterações posteriores neste lote. A base foi preservada.');
+      if(item.collection==='plans'&&(data.adjustments.some(a=>a.k===item.k)||data.events.some(e=>e.allocations.some(a=>a.k===item.k))))throw new Error('Há aportes ou reservas vinculados ao planejamento deste lote.');
+    }
+    for(const item of batch.items){
+      if(item.before)data[item.collection][item.k]=item.before;else delete data[item.collection][item.k];
+    }
+    data.batches.find(b=>b.id===idValue).undone=now();
+    recordAudit(data,'Importação','Desfez lote',batch.names.join(' · '),{id:batch.id,count:batch.items.length});
+  });
+  render();toast('Lote desfeito.');
+}
+async function saveMapping(index){
+  const f=importing?.files[index];
+  if(!f)return;
+  const headers=f.rows[f.header]??[], name=(f.channel||'all')+'|'+f.kind;
+  await commit(data=>{
+    const before=data.settings.mappings[name]??null, newValue={};
+    for(const [k,idx] of Object.entries(f.map))if(idx>=0&&headers[idx])newValue[k]=[String(headers[idx]),...(before?.[k]??[]).filter(v=>v!==String(headers[idx]))];
+    data.settings.mappings[name]=newValue;recordAudit(data,'Configurações','Salvou mapeamento',name,before,newValue);
+  });
+  toast('Mapeamento salvo para reutilização.');
+}
+
+const METRIC_KEYS=Object.keys(METRICS), metricOptions=()=>METRIC_KEYS.map(k=>[k,METRICS[k]]);
+const metricFor=()=>METRICS[F.metric]?F.metric:'sales';
+const operatingModes=[['day','Diária'],['week','Semanal'],['month','Mensal']];
+function groupedCurrent(A){return {current:foldGroups(A.list,r=>r.s+'|'+r.c),previous:foldGroups(A.prior,r=>r.s+'|'+r.c)};}
+function decisionRows(A){
+  const {current,previous}=groupedCurrent(A);
+  const priorities=['Risco financeiro','Crítico','Oportunidade','Atenção','Saudável','Dados insuficientes'];
+  return A.ops.filter(o=>o.expected||current.has(o.s.id+'|'+o.c.id)||S.plans[key(monthOf(A.b),o.s.id,o.c.id)]).map(o=>{
+    const k=o.s.id+'|'+o.c.id;
+    return decision(o,A.a,A.b,current.get(k)||[],A.comparable?previous.get(k)||[]:[]);
+  }).sort((a,b)=>priorities.indexOf(a.group)-priorities.indexOf(b.group)||(a.p.level??100)-(b.p.level??100));
+}
+function decisionsView(){
+  const A=analysis();
+  if(periodInvalid(A))return filters('period')+notice('Confira a ordem das datas dos períodos.','warn');
+  const all=decisionRows(A), options=['Risco financeiro','Crítico','Oportunidade','Atenção','Saudável','Dados insuficientes'];
+  const cards=['Oportunidade','Saudável','Atenção','Crítico'].map(k=>metric('clicks',all.filter(r=>r.group===k).length,null,'',k)).join('');
+  const selected=F.decisionStatus??'', rows=all.filter(r=>!selected||r.group===selected).map(r=>{
+    const d=S.decisions.find(x=>x.s===r.s&&x.c===r.c&&x.a===A.a&&x.b===A.b);
+    return [esc(sellerName(r.s)),channelName(r.c),fmt('roas',r.v.roas),fmt('roas',r.target),statusTag(r.p.status),statusTag(r.budget.status),statusTag(r.group),esc(r.trendText),amount(r.budget.missing?null:r.budget.ideal),'<span class="wrap">'+esc(r.recommendation)+'</span>',
+      tag(d?.reviewed?'Analisada':'Em fila',d?.reviewed?'good':'info'),btn('Abrir','decision-detail','tiny','data-key="'+key(monthOf(A.b),r.s,r.c)+'"')];
+  });
+  const history=S.decisions.filter(x=>(!F.s.length||F.s.includes(x.s))&&(!F.c.length||F.c.includes(x.c)));
+  const risk=all.filter(r=>r.group==='Risco financeiro').length;
+  return filters('period',numField('Prioridade','decisionStatus',[['','Todas'],...options.map(x=>[x,x])],selected))+
+    (risk?notice(risk+' operação(ões) com risco financeiro na fila.','bad'):'')+
+    '<div class="metrics">'+cards+'</div>'+panel('Fila de decisões',listTable(['Seller','Canal','ROAS','Meta','Performance','Orçamento','Prioridade','Tendência','Ideal/dia','Recomendação','Revisão',''],rows),go('Controle Orçamentário','budget','tiny'),esc(coverText(A.cov)))+
+    panel('Histórico de decisões',listTable(['Data','Operação','Período','Ação','Investimento anterior','Investimento novo','Observações','Estado',''],history.map(d=>[dateBR(d.date),esc(operationName(d.s,d.c)),dateBR(d.a)+' a '+dateBR(d.b),esc(d.action),amount(d.before),amount(d.after),esc(d.notes),statusTag(d.reviewed?'Analisada':'Registrada'),btn('Comparar','compare-decision','tiny','data-id="'+d.id+'"')]),'Nenhuma decisão registrada'));
+}
+function decisionModal(k){
+  const [,s,c]=split(k), A=analysis(), seller=S.sellers.find(x=>x.id===s), groups=groupedCurrent(A), k2=s+'|'+c;
+  if(!seller)return;
+  const r=decision({s:seller,c:CHANNELS.find(x=>x.id===c)},A.a,A.b,groups.current.get(k2)||[],A.comparable?groups.previous.get(k2)||[]:[]);
+  const closed=isClosed(A.b);
+  modal(esc(operationName(s,c)),notice(esc(r.recommendation),r.group==='Risco financeiro'?'bad':'')+
+    line('Cobertura',esc(coverText(r.cov)))+line('Vendas ADS',fmt('sales',r.v.sales))+line('ROAS / meta',fmt('roas',r.v.roas)+' / '+fmt('roas',r.target))+
+    line('Ritmo de gasto',r.budget.pace===null?'—':num(r.budget.pace)+'%')+line('Ideal diário',amount(r.budget.missing?null:r.budget.ideal))+line('Tendência',esc(r.trendText))+
+    '<div class="form-actions">'+btn('Abrir orçamento','budget-detail','tiny','data-key="'+k+'"')+btn('Simular','sim','tiny','data-key="'+k+'"')+'</div>'+
+    (closed?'<div class="form-actions">'+notice('Mês fechado. Histórico disponível para consulta.','warn')+'</div>':'<div class="form-actions"></div>'+formGrid([
+      fieldInput('Ação tomada','action','','required'),box('Investimento anterior','before'),box('Novo investimento','after'),
+    ])+field('Observações','<textarea name="notes"></textarea>')+check('Marcar como analisada','name="reviewed"',true)),
+  closed?null:async values=>{
+    const act=requireReason(values.action), before=parseNumber(values.before), after=parseNumber(values.after);
+    if([before,after].some(v=>v!==null&&!validAmount(v)))throw new Error('Preencha investimentos válidos.');
+    const d={id:id(),date:today(),s,c,a:A.a,b:A.b,rule:r.recommendation,action:act,before,after,notes:values.notes,reviewed:values.reviewed==='on',created:now()};
+    await commit(data=>{ensureOpen(A.b,data);data.decisions.unshift(d);recordAudit(data,'Decisões','Registrou',operationName(s,c),null,d);});
+  },'Registrar decisão');
+}
+function comparisonRows(A){
+  return METRIC_KEYS.map(k=>{
+    const a=A.v[k], b=A.v0[k], dif=A.comparable&&finite(a)&&finite(b)?a-b:null, v=A.comparable?delta(a,b):null;
+    const pct=v===null?(A.comparable&&b===0&&a>0?'Nova atividade':'—'):num(v)+'%';
+    const unit=rangeDays(A.a,A.b)!==rangeDays(A.pa,A.pb)&&INPUTS.includes(k);
+    return {k,a,b,dif,v,pct,pp:PERCENT.includes(k)&&dif!==null?num(dif)+' p.p.':'—',davg:unit&&finite(a)&&A.v.days?fmt(k,a/A.v.days):'—',pavg:unit&&finite(b)&&A.v0.days?fmt(k,b/A.v0.days):'—'};
+  });
+}
+function groupEntities(A,type='seller'){
+  const ys=type==='seller'?S.sellers:CHANNELS, spec=type==='seller'?'s':'c';
+  const current=foldGroups(A.list,r=>r[spec]), past=foldGroups(A.prior,r=>r[spec]);
+  return ys.filter(e=>!F[spec].length||F[spec].includes(e.id)).map(e=>{
+    const f={...F,[spec]:e.id}, own=current.get(e.id)||[], previous=past.get(e.id)||[], v=totals(own), v0=totals(previous);
+    const ops=A.ops.filter(o=>o[spec].id===e.id), target=weightedTargets(own,ops,A.a,A.b);
+    const cov=coverage(f,A.a,A.b,own), prevCov=coverage(f,A.pa,A.pb,previous);
+    const comparable=cov.value!==null&&prevCov.value!==null&&cov.value>=S.settings.coverage&&prevCov.value>=S.settings.coverage;
+    const rules=rulesAt(A.b), perf=performance(v,target.actual??target.planned??(spec==='c'?rules.channelGoals[e.id]:null)??rules.goal,cov.value,'',A.b);
+    const growth=comparable?delta(v.sales,v0.sales):null;
+    const budgets=budgetRows(monthOf(A.b),f,minDate(A.b,today())).filter(x=>x.plan);
+    let score=null;
+    if(perf.status!=='Dados insuficientes'&&growth!==null&&target.plannedSales>0&&budgets.length&&budgets.every(b=>!b.missing)){
+      const pace=percent(sum(budgets,'spent'),sum(budgets,'planned'));
+      if(pace!==null){
+        const cap=x=>Math.min(100,Math.max(0,x));
+        const components=[cap(perf.level),cap(percent(v.sales,target.plannedSales)),cap(50+growth/2),cap(100-Math.abs(100-pace))];
+        score=components.reduce((s,x,i)=>s+x*rules.weights[i]/100,0);
+      }
+    }
+    return {...e,v,v0,target,cov,perf,growth,budgets,score,share:v.count?percent(v.sales,A.v.sales??0):null,spendShare:v.count?percent(v.investment,A.v.investment??0):null,
+      relative:A.v.roas>0&&finite(v.roas)?v.roas/A.v.roas:null};
+  });
+}
+const percentage=x=>finite(x)?num(x)+'%':'—';
+function heatmap(A,k=metricFor()){
+  const {a,b,list}=A, d0=shift(a,-((dateOf(a).getDay()+6)%7));
+  const groups=foldGroups(list,r=>r.date);
+  const weeks=Math.min(157,Math.ceil(rangeDays(d0,b)/7));
+  const aggregate=totals(list), global=INPUTS.includes(k)&&aggregate.days?aggregate[k]/aggregate.days:aggregate[k], bands=rulesAt(b).heat;
+  let countBest=-1,best=null;
+  const cells=Array.from({length:7},(_,i)=>({values:[],i}));
+  const rows=Array.from({length:weeks},(_,w)=>{
+    const start=shift(d0,w*7);
+    return '<tr><th scope="row">'+dateBR(start).slice(0,5)+'</th>'+Array.from({length:7},(_,i)=>{
+      const d=shift(start,i), list=groups.get(d)||[], values=totals(list), v=values[k];
+      let ref=global;
+      if(k==='roas'||k==='acos'){
+        const spend=list.reduce((sum,r)=>sum+r.investment,0);
+        const target=divide(list.reduce((sum,r)=>sum+r.investment*(r.goalSnapshot??goal(r.s,r.c,monthOf(d))),0),spend)??S.settings.goal;
+        ref=k==='roas'?target:100/target;
+      }
+      let ratio=null;
+      if(finite(v)&&finite(ref)){
+        ratio=COSTS.includes(k)?v===0&&ref===0?100:v===0?Infinity:100*ref/v:ref===0?(v===0?100:Infinity):100*v/ref;
+        cells[i].values.push(v);
+      }
+      const ix=ratio===null?-1:bands.filter(x=>ratio>=x).length;
+      const color=ix<0?'#E5E7EB':COLORS[ix], ink=ix===4?'#fff':'#172438';
+      return '<td style="--heat:'+color+';--heat-ink:'+ink+'" title="'+dateBR(d)+' · '+fmt(k,v)+'">'+fmt(k,v)+'</td>';
+    }).join('')+'</tr>';
+  }).join('');
+  for(const cell of cells){
+    if(!cell.values.length)continue;
+    const avg=cell.values.reduce((a,b)=>a+b,0)/cell.values.length, score=COSTS.includes(k)?-avg:avg;
+    if(best===null||score>countBest){best=cell.i;countBest=score;}
+  }
+  const names=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  return (weeks===157&&rangeDays(d0,b)>1099?notice('Exibindo as primeiras 157 semanas do período.','warn'):'')+
+    '<div class="table-wrap"><table class="heat"><thead><tr><th>Semana</th>'+names.map(d=>'<th scope="col">'+d+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div class="legend">'+['Muito abaixo','Abaixo','Na faixa','Acima','Muito acima','Sem dados'].map((x,i)=>'<span><i class="swatch" style="--swatch:'+(COLORS[i]??'#E5E7EB')+'"></i>'+x+'</span>').join('')+'</div>'+
+    '<p class="muted small" style="margin-top:8px">'+(best===null?'Melhor dia indisponível.':'Melhor média por dia da semana: '+names[best]+'.')+' '+(k==='roas'||k==='acos'?'Referência: meta das operações.':INPUTS.includes(k)?'Referência provisória: média dos dias com dados.':'Referência provisória: taxa ou custo consolidado do período.')+'</p>';
+}
+const comparisonTab=period=>period==='month'?'Mensal':period==='year'?'Anual':period==='week'||period==='7'?'Semanal':'Diário';
+function compareView(){
+  if(!tabsByPage.compare)tabsByPage.compare=comparisonTab(F.period);
+  const [bar,tab]=subTabs(['Diário','Semanal','Mensal','Anual','Heatmap']);
+  const A=analysis(), form=filters('period',numField('Indicador','metric',metricOptions(),metricFor())+numField('Agrupar por','analysisGroup',[['seller','Seller'],['channel','Marketplace']]));
+  if(periodInvalid(A))return form+bar+notice('Confira a ordem das datas dos períodos.','warn');
+  const k=metricFor(), rows=comparisonRows(A);
+  const labels=['Indicador','Atual','Anterior','Variação absoluta','Variação (%)','Pontos percentuais','Média diária atual','Média diária anterior'];
+  reportOf('Comparativos',labels,rows.map(r=>[METRICS[r.k],r.a,r.b,r.dif,r.v,r.pp,r.davg,r.pavg]));
+  const subtitles=esc(dateBR(A.a)+' a '+dateBR(A.b)+' · '+dateBR(A.pa)+' a '+dateBR(A.pb));
+  if(tab==='Heatmap')return form+bar+panel('Heatmap · '+METRICS[k],heatmap(A,k),resultTools(),subtitles);
+  const type=F.analysisGroup, options=[['growth','Crescimento'],['sales','Vendas ADS'],['investment','Investimento'],['relative','Eficiência relativa']];
+  const order=F.compareOrder??'sales';
+  const entities=groupEntities(A,type).sort((a,b)=>(b[order]??b.v[order]??-Infinity)-(a[order]??a.v[order]??-Infinity));
+  return form+bar+comparisonNotice(A)+panel('Indicadores do período',listTable(labels,rows.map(r=>[METRICS[r.k],fmt(r.k,r.a),fmt(r.k,r.b),fmt(r.k,r.dif),r.pct,r.pp,r.davg,r.pavg])),resultTools(),subtitles)+
+    panel('Evolução · '+METRICS[k],timeSeries(A.list,A.a,A.b,k,tab==='Anual'||tab==='Mensal'?'month':tab==='Semanal'?'week':'day'))+
+    panel(type==='seller'?'Comparação entre sellers':'Comparação entre canais',listTable([type==='seller'?'Seller':'Marketplace','Vendas ADS','Investimento','ROAS','Eficiência relativa','Crescimento','Tendência','Performance'],entities.map(x=>[
+      esc(x.name),fmt('sales',x.v.sales),fmt('investment',x.v.investment),fmt('roas',x.v.roas),fmt('roas',x.relative),percentage(x.growth),
+      x.growth===null?'—':x.growth>S.settings.trend?'Crescimento':x.growth<-S.settings.trend?'Queda':'Estabilidade',statusTag(x.perf.status)
+    ])),numField('Ordenação','compareOrder',options,order));
+}
+function monthAnalysis(){
+  const m=planMonth(), a=monthStart(m), b=maxDate(a,lastObservedDay(m)), list=records(F,a,b), prev=monthShift(m,-1), pa=monthStart(prev),pb=monthEnd(prev),prior=records(F,pa,pb);
+  return {m,a,b,list,prior,pa,pb,v:totals(list),v0:totals(prior),cov:coverage(F,a,b,list),ops:combinations(F,a,b)};
+}
+function monthlyView(){
+  const A=monthAnalysis(), {m,a,b,list,v,cov,ops}=A, [bar,tab]=subTabs(['Resumo Geral','Por Seller','Por Marketplace','Histórico Mensal','Fechamento']);
+  const totalsBudget=budgetRows(m), plans=totalsBudget.filter(r=>r.plan), t=weightedTargets(list,ops,a,b), closed=isClosed(m);
+  let content='';
+  if(tab==='Fechamento')return filters('month')+bar+closeView(m);
+  if(tab==='Histórico Mensal'){
+    const start=m.slice(0,4)+'-01-01', end=minDate(m.slice(0,4)+'-12-31',today()), yr=records(F,start,end), history=foldGroups(yr,r=>monthOf(r.date));
+    const rows=Array.from({length:12},(_,i)=>monthShift(m.slice(0,4)+'-01',i)).map(mo=>[monthBR(mo),totals(history.get(mo)||[])]);
+    const headers=['Mês',...Object.values(METRICS)];
+    reportOf('Histórico mensal',headers,rows.map(([mo,x])=>[mo,...METRIC_KEYS.map(k=>x[k])]));
+    content=metrics(totals(yr))+panel('Indicadores por mês',listTable(headers,rows.map(([mo,x])=>[mo,...METRIC_KEYS.map(k=>fmt(k,x[k]))])),resultTools(),'Acumulado anual · '+m.slice(0,4));
+  }else if(tab==='Por Seller'||tab==='Por Marketplace'){
+    const type=tab==='Por Seller'?'seller':'channel';
+    const by=groupEntities(A,type), byKey=metricFor();
+    by.sort((x,y)=>(y.v[byKey]??-Infinity)-(x.v[byKey]??-Infinity));
+    const headers=[type==='seller'?'Seller':'Marketplace',...Object.values(METRICS),'Meta de vendas','Atingimento de vendas','Meta ROAS realizada','Atingimento ROAS','Participação vendas','Participação investimento','Performance'];
+    reportOf(tab,headers,by.map(x=>[x.name,...METRIC_KEYS.map(k=>x.v[k]),x.target.plannedSales||null,x.v.count?percent(x.v.sales,x.target.plannedSales):null,x.target.actual,x.target.attainment,x.share,x.spendShare,x.perf.status]));
+    content=panel(tab,listTable(headers,by.map(x=>[esc(x.name),...METRIC_KEYS.map(k=>fmt(k,x.v[k])),amount(x.target.plannedSales||null),percentage(x.v.count?percent(x.v.sales,x.target.plannedSales):null),fmt('roas',x.target.actual),percentage(x.target.attainment),percentage(x.share),percentage(x.spendShare),statusTag(x.perf.status)])),resultTools());
+  }else{
+    const headers=['Indicador','Resultado'];reportOf('Resumo mensal',headers,METRIC_KEYS.map(k=>[METRICS[k],v[k]]).concat([['Meta de vendas',t.plannedSales||null],['Orçamento original',plans.length?sum(plans,'original'):null],['Aportes',plans.length?sum(plans,'adjustmentsTotal'):null]]));
+    content=metrics(v)+
+      '<div class="grid equal">'+panel('Metas do mês',line('Meta de vendas ADS',amount(t.plannedSales||null))+line('Atingimento de vendas',percentage(v.count?percent(v.sales,t.plannedSales):null))+
+      line('Meta ROAS ponderada pelo orçamento',fmt('roas',t.planned))+line('Meta ROAS ponderada pelo investimento',fmt('roas',t.actual))+line('Atingimento de ROAS',percentage(t.attainment)),resultTools(),esc(coverText(cov)))+
+      panel('Orçamento, saldo e reserva',line('Orçamento original',amount(plans.length?sum(plans,'original'):null))+line('Aportes',amount(plans.length?sum(plans,'adjustmentsTotal'):null))+line('Realizado',fmt('investment',v.investment))+
+      line('Saldo operacional',amount(plans.length?sum(plans,'operatingBalance'):null))+line('Reserva utilizada',amount(plans.length?sum(plans,'used'):null))+line('Reserva restante',amount(plans.length?sum(plans,'reserveBalance'):null)),go('Ver orçamento','budget','tiny'))+'</div>'+budgetTable(totalsBudget,'Detalhe mensal por operação');
+  }
+  return filters('month',tab==='Por Seller'||tab==='Por Marketplace'?numField('Ordenar por','metric',metricOptions(),metricFor()):'')+bar+
+    (closed?notice('Mês fechado oficialmente.'):cov.n&&cov.present<cov.n?notice('Resultados mensais parciais. '+esc(coverText(cov))+'.','warn'):'')+content;
+}
+function closingStatus(m){
+  const a=monthStart(m), b=monthEnd(m), list=records({},a,b), cov=coverage({},a,b,list), budgets=budgetRows(m,{},b);
+  const missingPlan=budgets.filter(x=>!x.plan).length, drafts=Object.keys(S.drafts).filter(k=>monthOf(split(k)[0])===m).length;
+  const risk=budgets.filter(x=>['Orçamento excedido','Reserva em risco'].includes(x.status)).length;
+  const ready=b<today()&&cov.present===cov.n&&drafts===0&&missingPlan===0;
+  return {cov,budgets,missingPlan,drafts,risk,ready,list};
+}
+function closeView(m){
+  const C=closingStatus(m), closure=S.closures[m], closed=closure?.status==='closed';
+  const action=closed?btn('Reabrir mês','reopen','danger'):btn('Fechar mês','close-month','primary',C.ready?'':'disabled');
+  return panel('Fechamento oficial · '+monthBR(m),notice('O fechamento se aplica a todas as operações do mês. A reabertura exige motivo e fica registrada.')+
+    line('Estado',statusTag(closed?'Fechado':C.ready?'Aguardando fechamento':'Em acompanhamento'))+line('Calendário',monthEnd(m)<today()?tag('Mês concluído','good'):tag('Mês em andamento','warn'))+
+    line('Cobertura',esc(coverText(C.cov)))+line('Rascunhos pendentes',num(C.drafts,0))+line('Operações sem orçamento',num(C.missingPlan,0))+line('Ocorrências financeiras a revisar',num(C.risk,0))+
+    (closed?line('Versão',esc(String(closure.history.filter(v=>v.type==='close').length))):''),action)+
+    panel('Histórico de fechamento',listTable(['Data','Ação','Responsável local','Motivo'],(closure?.history||[]).map(x=>[esc(new Date(x.date).toLocaleString('pt-BR')),x.type==='close'?'Fechamento':'Reabertura',esc(x.by),esc(x.reason)]),'Sem histórico para o mês'));
+}
+function closureModal(reopen=false){
+  const m=planMonth(), current=S.closures[m];
+  modal((reopen?'Reabrir ':'Fechar ')+monthBR(m),fieldInput('Responsável pela operação','by','','required')+
+    fieldInput(reopen?'Motivo da reabertura':'Observações do fechamento','reason','',reopen?'required':'')+
+    check(reopen?'Confirmo a autorização para reabrir o mês':'Revisei a cobertura, o orçamento e as ocorrências financeiras','name="approved" required'),
+    async values=>{
+      const by=requireReason(values.by), reason=reopen?requireReason(values.reason):String(values.reason??'');
+      if(values.approved!=='on')throw new Error('Confirme a revisão.');
+      const C=closingStatus(m);
+      if(!reopen&&!C.ready)throw new Error('Conclua o checklist antes de fechar.');
+      if(reopen&&current?.status!=='closed')throw new Error('O mês já está aberto.');
+      const item={type:reopen?'open':'close',date:now(),by,reason};
+      if(!reopen)item.snapshot={metrics:totals(C.list),coverage:C.cov,budgets:C.budgets.map(({allMonth,...b})=>b),plans:Object.values(S.plans).filter(p=>p.m===m),settings:structuredClone(S.settings),records:C.list.length};
+      await commit(data=>{
+        const state=data.closures[m]??{history:[]};
+        state.status=reopen?'open':'closed';state.history.unshift(item);data.closures[m]=state;
+        recordAudit(data,'Fechamento',reopen?'Reabriu':'Fechou',monthBR(m)+' · '+by+' · '+reason);
+      });
+    },reopen?'Confirmar reabertura':'Confirmar fechamento');
+}
+function entityBudgetTable(data,title){
+  return panel(title,listTable(['Nome','Aprovado','Realizado','Saldo operacional','Reserva livre','Ideal/dia','Projeção estratégica'],data.map(e=>{
+    const b=e.budgets;
+    return [esc(e.name),amount(b.length?sum(b,'total'):null),fmt('investment',e.v.investment),amount(b.length?sum(b,'operatingBalance'):null),amount(b.length?sum(b,'free'):null),
+      amount(b.length&&b.every(x=>!x.missing&&finite(x.ideal))?sum(b,'ideal'):null),amount(b.length?sum(b,'strategic'):null)];
+  })));
+}
+function channelsView(){
+  const A=analysis(), [bar,tab]=subTabs(['Resumo','Orçamento','Sellers','Heatmap','Diagnóstico']), k=metricFor();
+  const form=filters('period',numField('Indicador','metric',metricOptions(),k)+numField('Evolução','chartMode',operatingModes,F.chartMode??'day'));
+  if(periodInvalid(A))return form+bar+notice('Confira a ordem das datas dos períodos.','warn');
+  const data=groupEntities(A,'channel').sort((a,b)=>(b.v[k]??-Infinity)-(a.v[k]??-Infinity));
+  const headers=['Marketplace',...Object.values(METRICS),'Participação vendas','Participação investimento','Eficiência relativa','Meta de vendas','Meta ROAS','Crescimento','Performance'];
+  reportOf('Marketplaces',headers,data.map(e=>[e.name,...METRIC_KEYS.map(k=>e.v[k]),e.share,e.spendShare,e.relative,e.target.plannedSales||null,e.target.actual??e.target.planned,e.growth,e.perf.status]));
+  let contents='';
+  if(tab==='Orçamento')contents=entityBudgetTable(data,'Orçamento por canal');
+  if(tab==='Heatmap')contents=data.map(e=>panel(esc(e.name),heatmap({...A,list:A.list.filter(r=>r.c===e.id)},k))).join('');
+  if(tab==='Sellers'){
+    contents=data.map(e=>{
+      const by=foldGroups(A.list.filter(r=>r.c===e.id),r=>r.s);
+      const rows=A.ops.filter(o=>o.c.id===e.id).map(o=>{
+        const v=totals(by.get(o.s.id)||[]), c=coverage({s:o.s.id,c:e.id},A.a,A.b,by.get(o.s.id)||[]);
+        const target=goal(o.s.id,e.id,monthOf(A.b)), p=performance(v,target,c.value,key('goal',o.s.id,e.id),A.b);
+        return {o,v,c,p,target};
+      }).sort((x,y)=>COSTS.includes(k)?(x.v[k]??Infinity)-(y.v[k]??Infinity):(y.v[k]??-Infinity)-(x.v[k]??-Infinity));
+      return panel(esc(e.name),listTable(['Seller',...Object.values(METRICS),'Meta ROAS','Performance','Cobertura','Vigência',''],rows.map(x=>[
+        esc(x.o.s.name),...METRIC_KEYS.map(k=>fmt(k,x.v[k])),fmt('roas',x.target),statusTag(x.p.status),percentage(x.c.value),statusTag(x.o.active?'Ativo':'Inativo'),
+        btn('Ver seller','filter-seller','tiny','data-seller="'+x.o.s.id+'" data-channel="'+e.id+'"')
+      ])));
+    }).join('');
+  }
+  if(tab==='Diagnóstico'){
+    const all=decisionRows(A);
+    contents=data.map(e=>{
+      const rows=all.filter(r=>r.c===e.id);
+      return panel(esc(e.name),line('Cobertura',esc(coverText(e.cov)))+line('Oportunidades',num(rows.filter(x=>x.group==='Oportunidade').length,0))+
+        line('Riscos financeiros',num(rows.filter(x=>x.group==='Risco financeiro').length,0))+
+        listTable(['Seller','Prioridade','Recomendação',''],rows.map(r=>[esc(sellerName(r.s)),statusTag(r.group),esc(r.recommendation),btn('Simular','sim','tiny','data-key="'+key(monthOf(A.b),r.s,r.c)+'"')])));
+    }).join('');
+  }
+  if(tab==='Resumo')contents='<div class="metrics">'+data.map(e=>metric(k,e.v[k],e.v0[k],'',e.name,null,e.growth!==null)).join('')+'</div>'+
+    panel('Indicadores e participação',listTable(headers,data.map(e=>[esc(e.name),...METRIC_KEYS.map(k=>fmt(k,e.v[k])),percentage(e.share),percentage(e.spendShare),fmt('roas',e.relative),amount(e.target.plannedSales||null),fmt('roas',e.target.actual??e.target.planned),percentage(e.growth),statusTag(e.perf.status)])))+
+    panel('Evolução por marketplace',timeSeries(A.list,A.a,A.b,k,F.chartMode??'day'));
+  return form+bar+panel('Relatório de marketplaces',line('Cobertura do período',esc(coverText(A.cov))),resultTools())+contents;
+}
+function rankingView(){
+  const A=analysis(), [bar,tab]=subTabs(['Ranking Geral','Comparação','Evolução','Orçamento']);
+  const k=F.rankMetric??'sales', chosen=METRICS[k]?k:'sales';
+  const status=F.rankStatus??'', limit=F.limit, dir=F.direction==='auto'?(COSTS.includes(k)?'asc':'desc'):F.direction;
+  const filtersUI=filters('period',numField('Classificar por','rankMetric',[...metricOptions(),['growth','Crescimento'],['target','Atingimento de ROAS'],['score','Score ADS']],k)+
+    numField('Ordem','direction',[['auto','Padrão'],['asc','Crescente'],['desc','Decrescente']])+numField('Exibir','limit',[['all','Completo'],['5','Top 5'],['10','Top 10']])+
+    numField('Status','rankStatus',[['','Todos'],...['Excelente','Saudável','Atenção','Baixo','Crítico','Dados insuficientes'].map(v=>[v,v])],status));
+  if(periodInvalid(A))return filtersUI+bar+notice('Confira a ordem das datas dos períodos.','warn');
+  const all=groupEntities(A,'seller');
+  const val=x=>k==='growth'?x.growth:k==='target'?x.target.attainment:k==='score'?x.score:x.v[k];
+  const ranked=all.filter(r=>(!status||r.perf.status===status)).sort((a,b)=>{
+    const x=val(a),y=val(b);if(!finite(x)||!finite(y))return Number(finite(y))-Number(finite(x));
+    return dir==='asc'?x-y:y-x;
+  });
+  let currentRank=0,lastValue=null,finished=0;
+  for(const entry of ranked){
+    const value=val(entry), eligible=finite(value)&&entry.perf.status!=='Dados insuficientes';
+    if(!eligible){entry.rank=null;continue;}
+    finished++;if(lastValue!==value)currentRank=finished;
+    entry.rank=currentRank;lastValue=value;
+  }
+  const old=ranked.filter(x=>finite(x.v0[k])&&finite(x.growth)).sort((a,b)=>dir==='asc'?a.v0[k]-b.v0[k]:b.v0[k]-a.v0[k]);
+  const previousRanks=new Map();old.forEach((x,i)=>previousRanks.set(x.id,i&&x.v0[k]===old[i-1].v0[k]?previousRanks.get(old[i-1].id):i+1));
+  const data=limit==='all'?ranked:ranked.filter(x=>x.rank&&x.rank<=Number(limit));
+  const headers=['Posição','Seller',...Object.values(METRICS),'Vendas (%)','Investimento (%)','Eficiência relativa','Crescimento','Atingimento de ROAS','Score ADS','Mudança de posição','Performance'];
+  reportOf('Ranking de sellers',headers,data.map(x=>[x.rank,x.name,...METRIC_KEYS.map(k=>x.v[k]),x.share,x.spendShare,x.relative,x.growth,x.target.attainment,x.score,
+    x.rank&&previousRanks.has(x.id)?previousRanks.get(x.id)-x.rank:null,x.perf.status]));
+  let contents='';
+  if(tab==='Ranking Geral'){
+    const top=ranked.find(x=>x.rank);
+    contents=panel('Destaque do recorte',top?line(esc(top.name),METRICS[k]?fmt(k,val(top)):num(val(top))):empty('Sem sellers elegíveis para posição','Volume e cobertura são exigidos para o ranking.'),resultTools())+
+      panel('Classificação',listTable([...headers,''],data.map(x=>[
+        x.rank?'#'+x.rank:'—',esc(x.name),...METRIC_KEYS.map(k=>fmt(k,x.v[k])),percentage(x.share),percentage(x.spendShare),fmt('roas',x.relative),percentage(x.growth),percentage(x.target.attainment),
+        finite(x.score)?num(x.score,1):'—',x.rank&&previousRanks.has(x.id)?String(previousRanks.get(x.id)-x.rank):'—',statusTag(x.perf.status),
+        btn('Abrir','seller-detail','tiny','data-seller="'+x.id+'"')
+      ])),'','Score v'+rulesAt(A.b).scoreVersion+' · normalização provisória');
+  }
+  if(tab==='Comparação'){
+    const by=foldGroups(A.list,r=>r.s);
+    contents=panel('Crescimento e eficiência',listTable(['Seller','Crescimento','ROAS / meta','Diagnóstico','Ações'],data.map(x=>{
+      const eligible=x.perf.status!=='Dados insuficientes'&&x.budgets.length&&x.budgets.every(b=>!b.missing&&b.operatingBalance>=0&&!b.unauthorized);
+      const matrix=x.growth===null||x.target.attainment===null||x.perf.status==='Dados insuficientes'?'Dados insuficientes':x.growth>=0?(x.target.attainment>=100?(eligible?'Avaliar escala':'Revisar orçamento'):'Melhorar eficiência'):(x.target.attainment>=100?'Recuperar crescimento':'Revisão prioritária');
+      return [esc(x.name),percentage(x.growth),percentage(x.target.attainment),esc(matrix),btn('Abrir seller','seller-detail','tiny','data-seller="'+x.id+'"')];
+    })),go('Central de Decisões','decision','tiny'))+
+      panel('Resultados por marketplace',listTable(['Seller',...CHANNELS.map(c=>c.name)],data.map(x=>[esc(x.name),...CHANNELS.map(c=>fmt(chosen,totals((by.get(x.id)||[]).filter(r=>r.c===c.id))[chosen]))])));
+  }
+  if(tab==='Evolução'){
+    const by=foldGroups(A.list,r=>r.s);
+    contents=panel('Histórico de posições',rankingHistory(A,chosen,data),resultTools())+
+      (data.length===1?panel('Heatmap · '+esc(data[0].name),heatmap({...A,list:by.get(data[0].id)||[]},chosen)):'');
+  }
+  if(tab==='Orçamento')contents=entityBudgetTable(data,'Controle orçamentário por seller')+panel('Simulação do recorte',line('Investimento realizado',fmt('investment',A.v.investment)),btn('Simular retorno','sim','primary'));
+  return filtersUI+bar+contents;
+}
+function rankingHistory(A,k,entities){
+  const months=[];
+  for(let m=monthOf(A.a);m<=monthOf(A.b)&&months.length<36;m=monthShift(m,1))months.push(m);
+  if(months.length===1){months.unshift(monthShift(months[0],-1));}
+  const groups=foldGroups(records({c:F.c},monthStart(months[0]),A.b),r=>monthOf(r.date)+'|'+r.s);
+  const ranks=months.map(m=>{
+    const start=maxDate(monthStart(m),m===monthOf(A.a)?A.a:monthStart(m)), end=minDate(monthEnd(m),A.b);
+    const rows=S.sellers.map(s=>{
+      const list=(groups.get(m+'|'+s.id)||[]).filter(r=>r.date>=start&&r.date<=end);
+      const v=totals(list), c=coverage({s:s.id,c:F.c},start,end,list);
+      const p=performance(v,weightedTargets(list,combinations({s:s.id,c:F.c},start,end),start,end).actual??rulesAt(end).goal,c.value,'',end);
+      return [s.id,p.status!=='Dados insuficientes'?v[k]:null];
+    }).filter(x=>finite(x[1])).sort((a,b)=>COSTS.includes(k)?a[1]-b[1]:b[1]-a[1]);
+    const result=new Map();
+    rows.forEach(([sid,v],i)=>result.set(sid,i&&rows[i-1][1]===v?result.get(rows[i-1][0]):i+1));return result;
+  });
+  return listTable(['Seller',...months.map(monthBR)],entities.map(x=>[esc(x.name),...ranks.map(r=>r.has(x.id)?'#'+r.get(x.id):'—')]));
+}
+function sellerDetail(sid){
+  const A=analysis({...F,s:[sid]}), k=metricFor(), c=coverText(A.cov), by=foldGroups(A.list,r=>r.c);
+  modal(esc(sellerName(sid)),line('Cobertura',esc(c))+
+    listTable(['Canal',...Object.values(METRICS)],CHANNELS.filter(ch=>!F.c.length||F.c.includes(ch.id)).map(ch=>[ch.name,...METRIC_KEYS.map(k=>fmt(k,totals(by.get(ch.id)||[])[k]))]))+
+    '<div class="form-actions">'+btn('Filtrar seller','filter-seller','primary','data-seller="'+sid+'"')+'</div><h3>Heatmap</h3>'+heatmap(A,k),null);
+}
+
+function auditTable(rows){
+  if(!rows.length)return empty('Nenhuma alteração registrada');
+  const cap=250;
+  return (rows.length>cap?notice('Exibindo as 250 alterações mais recentes. O backup inclui o histórico completo.'):'')+
+    listTable(['Data','Área','Ação','Detalhe',''],rows.slice(0,cap).map(a=>[esc(new Date(a.date).toLocaleString('pt-BR')),esc(a.entity),esc(a.action),esc(a.detail),a.before||a.after?btn('Ver alterações','audit-detail','tiny','data-id="'+a.id+'"'):'—']));
+}
+function safeLink(url){
+  if(!url)return '';
+  try{const link=new URL(url);return ['https:','http:'].includes(link.protocol)&&!link.username&&!link.password?link.href:'';}catch(e){return '';}
+}
+function settingsView(){
+  const [bar,tab]=subTabs(['Cadastro','Metas e regras','Importação e relatórios','Preferências','Backup e auditoria']);
+  let content='';
+  if(tab==='Cadastro'){
+    const rows=S.sellers.map(s=>{
+      const links=CHANNELS.flatMap(c=>safeLink(s.links[c.id])?['<a href="'+esc(safeLink(s.links[c.id]))+'" target="_blank" rel="noopener noreferrer">'+c.name+'</a>']:[]);
+      return [esc(s.name),esc(s.aliases.join(', ')||'—'),statusTag(inPeriods(s.periods,today())?'Ativo':'Inativo'),
+        ...CHANNELS.map(c=>active(s,c.id,today())?tag('Ativo','good'):tag('Inativo')),links.join(' · ')||'—',btn('Editar','seller-edit','tiny','data-id="'+s.id+'"')];
+    });
+    content=panel('Sellers e canais',listTable(['Seller','Aliases','Cadastro',...CHANNELS.map(c=>c.name),'Painéis ADS',''],rows),btn('Novo seller','seller-edit','primary'));
+  }
+  if(tab==='Metas e regras'){
+    const config=S.settings;
+    const ordered=(names,p,values)=>names.map((n,i)=>box(n,p+i,num(values[i]),'required'));
+    const fields=formGrid([box('Meta ROAS global','goal',num(config.goal),'required'),box('Reserva padrão (%)','reserve',num(config.reserve),'required'),
+      box('Investimento mínimo (R$)','minSpend',num(config.minSpend),'required'),box('Cliques mínimos','minClicks',num(config.minClicks),'required'),
+      box('Dias mínimos','minDays',num(config.minDays),'required'),box('Cobertura mínima (%)','coverage',num(config.coverage),'required'),box('Margem de tendência (%)','trend',num(config.trend),'required')]);
+    const ranges='<h3>Performance (% da meta ROAS)</h3>'+formGrid(ordered(['Baixo a partir de','Atenção a partir de','Saudável a partir de','Excelente a partir de'],'perf',config.perf))+
+      '<h3>Ritmo (% do planejado acumulado)</h3>'+formGrid(ordered(['Abaixo a partir de','Dentro a partir de','Limite de dentro','Limite de acima'],'pace',config.pace))+
+      '<h3>Heatmap (% da referência)</h3>'+formGrid(ordered(['Abaixo a partir de','Na faixa a partir de','Acima a partir de','Muito acima a partir de'],'heat',config.heat))+
+      '<h3>Score ADS · versão '+config.scoreVersion+'</h3>'+formGrid(ordered(['Peso ROAS (%)','Peso vendas (%)','Peso crescimento (%)','Peso aderência (%)'],'weights',config.weights))+
+      '<p class="muted small">O score atual usa atingimento de metas, crescimento centrado em 50 e distância do ritmo planejado. A classificação é provisória.</p>';
+    const channels=formGrid(CHANNELS.map(c=>box(c.name,'cg_'+c.id,config.channelGoals[c.id]??'','placeholder="Usar meta global"')));
+    content=panel('Metas, qualidade e faixas','<form id="rules-form" class="stack">'+fields+'<h3>Metas padrão por marketplace</h3>'+channels+ranges+
+      '<div class="form-actions"><button class="btn primary" type="submit">Salvar regras</button></div></form>')+
+      panel('Regras por operação',listTable(['Operação','Meta ROAS padrão','Critérios próprios',''],combinations().filter(o=>o.active||S.settings.operationGoals[key('goal',o.s.id,o.c.id)]||S.settings.operationMinimums[key('goal',o.s.id,o.c.id)]).map(o=>{
+        const k=key('goal',o.s.id,o.c.id);return [esc(operationName(o.s.id,o.c.id)),fmt('roas',S.settings.operationGoals[k]??null),S.settings.operationMinimums[k]?'Sim':'Usa regras globais',
+          btn('Editar','operation-settings','tiny','data-key="'+k+'"')];
+      })))+
+      panel('Textos de recomendação',listTable(['Regra','Texto atual',''],decisionRuleList().map(rule=>[
+        esc(rule),esc(config.decisions[rule]??rule),btn('Editar texto','rule-text','tiny','data-rule="'+esc(rule)+'"')
+      ])),'','Os critérios financeiros, de cobertura e de autorização continuam aplicados às recomendações.');
+  }
+  if(tab==='Importação e relatórios'){
+    const maps=Object.entries(S.settings.mappings);
+    content=panel('Modelos de importação',listTable(['Canal','Tipo','Colunas conhecidas',''],maps.map(([k,map])=>{
+      const [c,kind]=split(k);return [esc(c==='all'?'Todos os canais':channelName(c)),kind==='plans'?'Planejamento':'Diário',Object.entries(map).map(([p,a])=>esc(IMPORT_LABELS[p]??p)+' · '+esc(a.join(', '))).join('<br>'),
+        btn('Excluir','remove-map','tiny danger','data-key="'+esc(k)+'"')];
+    }),'Nenhum mapeamento salvo'),go('Configurar na importação','import','tiny'))+
+      panel('Modelos de relatório',listTable(['Relatório','Colunas',''],Object.entries(S.settings.reports).map(([k,v])=>[esc(k),esc(v.join(', ')),btn('Excluir','remove-report','tiny danger','data-key="'+esc(k)+'"')]),'Nenhum modelo personalizado'),
+        '', 'Use Personalizar no relatório para escolher as colunas de XLSX, PDF e CSV.');
+  }
+  if(tab==='Preferências'){
+    const cfg=S.settings;
+    content=panel('Preferências de uso','<form id="preferences-form">'+formGrid([
+      field('Tela inicial',select(Object.entries(PAGES).map(([k,v])=>[k,v.name]),cfg.home,'name="home"')),
+      field('Período padrão',select([['month','Mês atual'],['today','Hoje'],['yesterday','Ontem'],['7','Últimos 7 dias'],['15','Últimos 15 dias'],['30','Últimos 30 dias'],['week','Semana'],['year','Ano atual']],cfg.period,'name="period"')),
+      field('Densidade',select([['compact','Compacto'],['comfortable','Confortável']],cfg.density,'name="density"')),
+      fieldInput('Lembrete de backup (dias)','backupDays',cfg.backupDays,'type="number" min="1" max="365" required')
+    ])+check('Guardar filtros ao fechar a página','name="remember"',cfg.remember)+
+      '<div class="form-actions"><button class="btn primary" type="submit">Salvar preferências</button></div></form>')+
+      panel('Formato regional',line('Idioma e datas','Português (Brasil)')+line('Moeda','BRL · real brasileiro')+line('Indicadores','ROAS em × · taxas em %'));
+  }
+  if(tab==='Backup e auditoria'){
+    const days=S.lastBackup?Math.max(0,Math.floor((Date.now()-Date.parse(S.lastBackup))/86400000)):null;
+    const backupMessage=days===null||days>=S.settings.backupDays?notice(days===null?'Ainda não há registro de backup baixado.':'O último backup registrado tem '+num(days,0)+' dia(s).','warn'):'';
+    const info=backupMessage+line('Último backup baixado',S.lastBackup?esc(new Date(S.lastBackup).toLocaleString('pt-BR')):'—')+line('Lançamentos salvos',num(Object.keys(S.records).length,0))+
+      line('Rascunhos',num(Object.keys(S.drafts).length,0))+line('Planos mensais',num(Object.keys(S.plans).length,0))+
+      '<p class="small muted">A base é armazenada no navegador. Use o JSON para transferir o trabalho ou recuperar os dados após limpar o armazenamento.</p>';
+    content=panel('Base local',info,'<div class="tools">'+btn('Baixar backup JSON','backup','primary')+btn('Restaurar backup','restore')+'</div>')+
+      panel('Auditoria',auditTable(S.audit),btn('Baixar auditoria CSV','audit-export','tiny'));
+  }
+  return bar+content;
+}
+function sellerModal(sellerId){
+  const s=S.sellers.find(s=>s.id===sellerId), d=today();
+  const form=formGrid([fieldInput('Nome do seller','name',s?.name??'','required maxlength="100"'),fieldInput('Aliases separados por vírgula','aliases',s?.aliases.join(', ')??'','maxlength="400"')])+
+    check('Seller ativo','name="active"',!s||inPeriods(s.periods,d))+'<div class="stack">'+CHANNELS.map(c=>'<div class="line-item">'+check(c.name+' ativo','name="ch_'+c.id+'"',!s||inPeriods(s.channels[c.id]??[['1900-01-01',null]],d))+
+      '<span style="width:58%">'+fieldInput('Atalho ADS · '+c.name,'link_'+c.id,s?.links[c.id]??'','type="url" placeholder="https://"')+'</span></div>').join('')+'</div>'+
+    '<p class="muted small">A vigência de alterações começa hoje. Os registros históricos continuam disponíveis.</p>';
+  modal(s?'Editar seller':'Novo seller',form,async values=>{
+    const name=requireReason(values.name), aliases=String(values.aliases??'').split(',').map(a=>a.trim()).filter(Boolean), tokens=new Set([name,...aliases].map(norm));
+    if(!norm(name)||tokens.has('')||tokens.size!==aliases.length+1||S.sellers.some(x=>x.id!==sellerId&&[x.name,...x.aliases].some(v=>tokens.has(norm(v)))))throw new Error('O nome ou um alias já está em uso ou é inválido.');
+    const updated=s?structuredClone(s):{id:id(),name,aliases:[],periods:[],channels:{},links:{}};
+    updated.name=name;updated.aliases=aliases;updated.periods=changePeriods(updated.periods,values.active==='on',d);
+    for(const c of CHANNELS){
+      updated.channels[c.id]=changePeriods(updated.channels[c.id]??(s?[['1900-01-01',null]]:[]),values['ch_'+c.id]==='on',d);
+      const url=String(values['link_'+c.id]??'').trim(), valid=safeLink(url);
+      if(url&&!valid)throw new Error('O atalho de '+c.name+' deve usar HTTP ou HTTPS.');
+      updated.links[c.id]=valid;
+    }
+    const sensitive=s&&(JSON.stringify(s.periods)!==JSON.stringify(updated.periods)||CHANNELS.some(c=>inPeriods(s.channels[c.id]??[['1900-01-01',null]],d)!==inPeriods(updated.channels[c.id],d)));
+    if(sensitive&&!window.confirm('Aplicar a alteração de vigência a partir de hoje?'))return false;
+    await commit(data=>{
+      if(s)data.sellers[data.sellers.findIndex(x=>x.id===sellerId)]=updated;else data.sellers.push(updated);
+      recordAudit(data,'Cadastro',s?'Atualizou seller':'Incluiu seller',name,s??null,updated);
+    });
+  });
+}
+function operationSettings(k){
+  const [,s,c]=split(k), cfg=S.settings, local=cfg.operationMinimums[k]??{};
+  const defaults=[['minSpend','Investimento mínimo (R$)'],['minClicks','Cliques mínimos'],['minDays','Dias mínimos'],['coverage','Cobertura mínima (%)']];
+  modal(esc(operationName(s,c)),formGrid([box('Meta padrão ROAS','target',cfg.operationGoals[k]??'','placeholder="Usar meta do canal ou global"'),
+    ...defaults.map(([name,label])=>box(label,name,local[name]??'','placeholder="Usar '+cfg[name]+'"'))]),async values=>{
+    const target=parseNumber(values.target), override={};
+    if(target!==null&&(!validAmount(target)||target===0))throw new Error('A meta deve ser positiva.');
+    for(const [name] of defaults){
+      const n=parseNumber(values[name]);
+      if(n===null)continue;
+      if(!validAmount(n)||name==='coverage'&&n>100||['minClicks','minDays'].includes(name)&&!Number.isInteger(n))throw new Error('Preencha critérios de volume e cobertura válidos.');
+      override[name]=n;
+    }
+    await commit(data=>{
+      const st=data.settings, before={goal:st.operationGoals[k],minimums:st.operationMinimums[k]};
+      if(target===null)delete st.operationGoals[k];else st.operationGoals[k]=target;
+      if(!Object.keys(override).length)delete st.operationMinimums[k];else st.operationMinimums[k]=override;
+      recordAudit(data,'Configurações','Alterou regra de operação',operationName(s,c),before,{goal:target,minimums:override});
+    });
+  });
+}
+function decisionRuleList(){
+  return [...new Set([...Object.values(matrix).flat(),'Revisar limite e autorização antes de investir','Completar dados e confirmar cobertura','Revisar planejamento, saldo e pendências'])];
+}
+function ruleModal(rule){
+  modal('Editar recomendação',notice(esc(rule))+field('Texto','<textarea name="text" maxlength="220">'+esc(S.settings.decisions[rule]??rule)+'</textarea>'),async values=>{
+    const after=requireReason(values.text);
+    await commit(data=>{const before=data.settings.decisions[rule];data.settings.decisions[rule]=after;recordAudit(data,'Configurações','Editou recomendação',rule,before,after);});
+  });
+}
+async function saveRules(form){
+  const raw=formResult(form), numeric=['goal','reserve','minSpend','minClicks','minDays','coverage','trend'];
+  const parsed=Object.fromEntries(numeric.map(k=>[k,parseNumber(raw[k])]));
+  if(!Object.values(parsed).every(validAmount)||!parsed.goal||parsed.reserve>100||parsed.coverage>100||parsed.trend>100||!Number.isInteger(parsed.minDays)||!Number.isInteger(parsed.minClicks))throw new Error('Revise metas e limites. Cliques e dias devem ser inteiros.');
+  for(const k of ['perf','pace','heat','weights']){
+    parsed[k]=[0,1,2,3].map(i=>parseNumber(raw[k+i]));
+    if(!parsed[k].every(validAmount)||k!=='weights'&&!parsed[k].every((n,i)=>!i||n>parsed[k][i-1]))throw new Error('As faixas devem ter quatro valores não negativos em ordem crescente.');
+  }
+  if(Math.abs(parsed.weights.reduce((a,b)=>a+b,0)-100)>1e-6)throw new Error('Os pesos do Score ADS devem somar 100%.');
+  parsed.channelGoals={};
+  for(const c of CHANNELS){
+    const n=parseNumber(raw['cg_'+c.id]);
+    if(n!==null){if(!validAmount(n)||!n)throw new Error('Meta inválida: '+c.name);parsed.channelGoals[c.id]=n;}
+  }
+  await commit(data=>{
+    const before=structuredClone(data.settings);
+    const changed=['weights','perf','pace','minSpend','minClicks','minDays','coverage'].some(k=>JSON.stringify(parsed[k])!==JSON.stringify(before[k]));
+    Object.assign(data.settings,parsed,{scoreVersion:before.scoreVersion+Number(changed)});
+    recordAudit(data,'Configurações','Alterou regras','Metas, faixas e parâmetros de cálculo',before,data.settings);
+  });
+  render();toast('Regras salvas.');
+}
+async function savePreferences(form){
+  const raw=formResult(form), n=Number(raw.backupDays);
+  if(!PAGES[raw.home]||!['month','today','yesterday','7','15','30','week','year'].includes(raw.period)||!['compact','comfortable'].includes(raw.density)||!Number.isInteger(n)||n<1||n>365)throw new Error('Preferências inválidas.');
+  const preferred={home:raw.home,period:raw.period,density:raw.density,remember:raw.remember==='on',backupDays:n};
+  await commit(data=>{
+    const before=Object.fromEntries(Object.keys(preferred).map(k=>[k,data.settings[k]]));
+    Object.assign(data.settings,preferred);
+    data.filters=preferred.remember?structuredClone(F):{};
+    recordAudit(data,'Configurações','Alterou preferências','Tela, filtros e backup',before,preferred);
+  });
+  render();toast('Preferências salvas.');
+}
+async function backup(){
+  const time=now();
+  await commit(data=>{data.lastBackup=time;});
+  download('ADS-Intelligence-backup-'+today()+'.json',JSON.stringify({app:'ADS Intelligence',exported:time,data:S}),'application/json');
+  if(page==='settings')render();
+  toast('Backup JSON baixado.');
+}
+async function restoreFile(file){
+  if(!file)return;
+  if(file.size>300e6)throw new Error('O backup excede o tamanho máximo de leitura.');
+  const obj=JSON.parse(await file.text());
+  if(obj.app!=='ADS Intelligence')throw new Error('O arquivo não é um backup do ADS Intelligence.');
+  const data=validateBackup(obj.data);
+  modal('Restaurar base local',notice('A restauração substitui a base atual. Antes de gravar, será baixada uma cópia da base atual.','warn')+
+    line('Sellers',num(data.sellers.length,0))+line('Registros diários',num(Object.keys(data.records).length,0))+line('Planejamentos',num(Object.keys(data.plans).length,0))+
+    check('Confirmo a substituição da base local','name="accept" required'),async values=>{
+      if(values.accept!=='on')throw new Error('Confirme a restauração.');
+      await queue;
+      download('ADS-Intelligence-antes-da-restauracao-'+today()+'.json',JSON.stringify({app:'ADS Intelligence',exported:now(),data:S}),'application/json');
+      await commit(current=>{
+        Object.assign(current,structuredClone(data));
+        recordAudit(current,'Backup','Restaurou','Backup de '+String(obj.exported??'data desconhecida'));
+      });
+      F={...FILTERS,period:S.settings.period,...(S.settings.remember?S.filters:{})};
+      toast('Base restaurada.');
+    },'Restaurar e substituir');
+}
+function auditDetail(value){
+  const a=S.audit.find(x=>x.id===value);if(!a)return;
+  const pretty=v=>'<pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem">'+esc(JSON.stringify(v,null,2))+'</pre>';
+  modal(esc(a.detail||a.action),'<div class="grid equal"><div><h3>Antes</h3>'+pretty(a.before)+'</div><div><h3>Depois</h3>'+pretty(a.after)+'</div></div>',null);
+}
+function reportModal(){
+  if(!report)return;
+  const {name,headers}=report, saved=S.settings.reports[name]??headers;
+  modal('Colunas · '+esc(name),'<div class="stack">'+headers.map(h=>check(esc(h),'name="columns" value="'+esc(h)+'"',saved.includes(h))).join('')+'</div>',async (_,form)=>{
+    const actual=new FormData(form).getAll('columns');
+    if(!actual.length)throw new Error('Escolha pelo menos uma coluna.');
+    await commit(data=>{const before=data.settings.reports[name];data.settings.reports[name]=actual;recordAudit(data,'Configurações','Salvou modelo de relatório',name,before,actual);});
+  });
+}
+
+function closeDialog(){
+  if($('dialog').open)$('dialog').close();
+  modalHandler=null;
+}
+async function processAction(b){
+  const data=b.dataset, k=data.key;
+  switch(data.act){
+    case 'menu':$('sidebar').classList.toggle('open');return;
+    case 'close':closeDialog();return;
+    case 'backup':return backup();
+    case 'restore':$('restore').click();return;
+    case 'clear-filter':F[data.field]=[];render(data.field);saveFilters();return;
+    case 'daily-next':{
+      const pool=CHANNELS.filter(c=>!F.c.length||F.c.includes(c.id));
+      F.channel=pool[(pool.findIndex(c=>c.id===dailyChannel())+1)%pool.length].id;
+      render();saveFilters();return;
+    }
+    case 'daily-paste':pasteModal();return;
+    case 'daily-save':return saveDaily();
+    case 'daily-notes':dailyNotes(k);return;
+    case 'daily-zero':{
+      const row=b.closest('[data-daily-row]');
+      const patch=Object.fromEntries(INPUTS.map(p=>[p,'0']));patch.reserve='0';
+      for(const input of row.querySelectorAll('[data-daily-field]'))input.value='0';
+      await dailyDraft(row,patch);
+      toast('Zeros no rascunho. Use Salvar lançamentos para confirmar.');
+      return;
+    }
+    case 'daily-discard':{
+      if(!window.confirm('Descartar as alterações deste rascunho?'))return;
+      await commit(data=>{ensureOpen(split(k)[0],data);delete data.drafts[k];});render();toast('Rascunho descartado.');return;
+    }
+    case 'plan-save':return savePlans();
+    case 'replicate':replicate();return;
+    case 'event':eventModal();return;
+    case 'authorize-event':return authorizeEvent(data.id);
+    case 'adjust':adjustmentModal();return;
+    case 'release':adjustmentModal(true);return;
+    case 'budget-detail':budgetDetail(k);return;
+    case 'sim':simModal(k??'');return;
+    case 'decision-detail':decisionModal(k);return;
+    case 'compare-decision':{
+      const d=S.decisions.find(x=>x.id===data.id);
+      if(!d)return;
+      const n=rangeDays(d.a,d.b);
+      tabsByPage.compare='Diário';
+      navigate('compare',{s:[d.s],c:[d.c],period:'custom',compare:'custom',from:d.date,to:minDate(today(),shift(d.date,n-1)),prevFrom:shift(d.date,-n),prevTo:shift(d.date,-1)});return;
+    }
+    case 'template':{
+      const label=data.type==='records'?'Modelo diário ADS':'Modelo planejamento ADS';
+      exportRows(label,[data.type==='records'?DAILY_HEADER:MONTH_HEADER],data.format);return;
+    }
+    case 'map-save':return saveMapping(Number(data.index));
+    case 'import-preview':prepareImport();render();document.querySelector('[data-act="import-commit"]')?.scrollIntoView({block:'center'});return;
+    case 'import-commit':return confirmImport();
+    case 'import-undo':return undoImport(data.id);
+    case 'import-preview-export':exportRows('Prévia de importação',[['Arquivo','Linha','Data','Operação','Status','Erro','Ação'],...importing.previewExport],'csv');return;
+    case 'export':if(report)exportRows(report.name,report.rows,data.format);return;
+    case 'report-settings':reportModal();return;
+    case 'close-month':closureModal();return;
+    case 'reopen':closureModal(true);return;
+    case 'filter-seller':
+      closeDialog();tabsByPage.ranking='Ranking Geral';
+      navigate('ranking',{s:[data.seller],...(data.channel?{c:[data.channel]}:{})});return;
+    case 'seller-detail':sellerDetail(data.seller);return;
+    case 'seller-edit':sellerModal(data.id);return;
+    case 'operation-settings':operationSettings(k);return;
+    case 'rule-text':ruleModal(data.rule);return;
+    case 'audit-detail':auditDetail(data.id);return;
+    case 'audit-export':exportRows('Auditoria ADS',[['Data','Área','Ação','Detalhe','Antes','Depois'],...S.audit.map(a=>[a.date,a.entity,a.action,a.detail,JSON.stringify(a.before??null),JSON.stringify(a.after??null)])],'csv');return;
+    case 'remove-map':
+    case 'remove-report':{
+      if(!window.confirm('Excluir o modelo selecionado?'))return;
+      const collection=data.act==='remove-map'?'mappings':'reports';
+      await commit(d=>{const before=d.settings[collection][k];delete d.settings[collection][k];recordAudit(d,'Configurações','Excluiu modelo',k,before,null);});render();return;
+    }
+  }
+}
+async function tryAction(b){
+  const act=b.dataset.act, asyncActions=['backup','daily-save','plan-save','authorize-event','import-commit','import-undo','daily-discard','remove-map','remove-report','map-save'];
+  if(asyncActions.includes(act))b.disabled=true;
+  try{await processAction(b);}
+  catch(e){toast(e.message);if(e.message.startsWith('Outra janela'))render();}
+  finally{if(asyncActions.includes(act))b.disabled=false;}
+}
+function parseSortValue(s){
+  const text=s.trim();
+  if(text==='—'||text==='')return null;
+  const clean=text.replace(/[×#]/g,'').trim();
+  const date=clean.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);
+  if(date)return Number(date[3]+date[2]+date[1]);
+  const number=parseNumber(clean);return finite(number)?number:text;
+}
+function prepareTables(root){
+  for(const table of root.querySelectorAll('.table-wrap table:not(.heat):not(:has(input)):not([data-sorted-ready])')){
+    table.dataset.sortedReady='true';
+    for(const [i,cell] of [...(table.tHead?.rows[0]?.cells??[])].entries()){
+      if(!cell.textContent.trim())continue;
+      cell.dataset.sort=String(i);cell.tabIndex=0;cell.title='Ordenar por '+cell.textContent;
+    }
+  }
+}
+function sortTable(th){
+  const table=th.closest('table'), tbody=table.tBodies[0], index=Number(th.dataset.sort);
+  const descending=th.getAttribute('aria-sort')==='ascending';
+  table.querySelectorAll('[aria-sort]').forEach(x=>x.removeAttribute('aria-sort'));
+  th.setAttribute('aria-sort',descending?'descending':'ascending');
+  const collator=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});
+  const sorted=[...tbody.rows].sort((a,b)=>{
+    const x=parseSortValue(a.cells[index].textContent), y=parseSortValue(b.cells[index].textContent);
+    if(x===null||y===null)return Number(x===null)-Number(y===null);
+    return (typeof x==='number'&&typeof y==='number'?x-y:collator.compare(String(x),String(y)))*(descending?-1:1);
+  });
+  tbody.append(...sorted);
+}
+document.addEventListener('click',ev=>{
+  const sort=ev.target.closest('th[data-sort]');if(sort){sortTable(sort);return;}
+  const el=ev.target.closest('[data-go],[data-tab],[data-act]');if(!el||el.disabled)return;
+  if(el.dataset.go){closeDialog();navigate(el.dataset.go);return;}
+  if(el.dataset.tab){
+    const tab=el.dataset.tab;tabsByPage[page]=tab;
+    if(page==='compare'){const map={Diário:'today',Semanal:'week',Mensal:'month',Anual:'year'};if(map[tab]){F.period=map[tab];if(F.compare!=='custom')F.compare='equivalent';saveFilters();}}
+    render();return;
+  }
+  tryAction(el);
+});
+document.addEventListener('keydown',ev=>{
+  const th=ev.target.closest('th[data-sort]');
+  if(th&&['Enter',' '].includes(ev.key)){ev.preventDefault();sortTable(th);}
+  if(ev.key==='Escape'&&$('sidebar').classList.contains('open'))$('sidebar').classList.remove('open');
+});
+document.addEventListener('change',ev=>{
+  const el=ev.target,f=el.dataset.filter, multiName=el.dataset.filterMulti;
+  if(f){
+    if(f==='channel'&&F.c.length&&!F.c.includes(el.value))F.c=[];
+    const dateField=['day','from','to','prevFrom','prevTo'].includes(f), monthField=f==='month';
+    if(el.value&&(dateField||monthField)&&(!(dateField?isDate(el.value):isMonth(el.value))||Number(el.value.slice(0,4))<1900||Number(el.value.slice(0,4))>9998)){
+      toast('Informe uma data entre 1900 e 9998.');render();return;
+    }
+    F[f]=el.value;
+    if(f==='period'&&page==='compare'&&tabsByPage.compare!=='Heatmap')tabsByPage.compare=comparisonTab(F.period);
+    render();saveFilters();return;
+  }
+  if(multiName){
+    const list=new Set(F[multiName]);
+    if(el.checked)list.add(el.value);else list.delete(el.value);
+    F[multiName]=[...list];render(multiName);saveFilters();
+    document.querySelectorAll('[data-filter-multi="'+multiName+'"]').forEach(input=>{if(input.value===el.value)input.focus();});
+    return;
+  }
+  if(el.id==='import-files'){
+    loadImport(el.files).catch(e=>toast(e.message));return;
+  }
+  if(el.id==='restore'){
+    const file=el.files[0];el.value='';restoreFile(file).catch(e=>toast('Restauração recusada. '+e.message));return;
+  }
+  if(el.id==='import-duplicate'){
+    importing.duplicate=el.value;if(preview){preview=null;render();}return;
+  }
+  if(el.dataset.importIndex!==undefined){
+    const entry=importing?.files[Number(el.dataset.importIndex)];
+    if(!entry)return;
+    const prop=el.dataset.importProp,col=el.dataset.importColumn;
+    const hadPreview=!!preview;preview=null;
+    if(col){entry.map[col]=Number(el.value);if(hadPreview)render();return;}
+    if(prop==='header'){
+      const index=Number(el.value)-1;
+      if(!Number.isInteger(index)||index<0||index>=entry.rows.length){el.value=entry.header+1;toast('Linha de cabeçalho inválida.');return;}
+      entry.header=index;applyMapping(entry,entry.kind);
+    } else if(prop==='kind')applyMapping(entry,el.value);
+    else{
+      entry[prop]=el.type==='checkbox'?el.checked:el.value;
+      if(prop==='channel')applyMapping(entry,entry.kind);
+    }
+    if(hadPreview||['header','channel','kind'].includes(prop))render();
+  }
+});
+document.addEventListener('input',ev=>{
+  const el=ev.target,p=el.dataset.dailyField;
+  if(p)dailyDraft(el.closest('[data-daily-row]'),{[p]:el.value}).catch(e=>toast(e.message));
+});
+document.addEventListener('paste',ev=>{
+  const el=ev.target,p=el.dataset.dailyField;
+  if(!p)return;
+  const txt=ev.clipboardData?.getData('text/plain')??'';
+  if(!/[\t\n]/.test(txt.trimEnd()))return;
+  ev.preventDefault();
+  applyDailyPaste(txt,el.closest('[data-daily-row]'),p).then(n=>{render();toast(n+' rascunho(s) guardado(s).');}).catch(e=>toast(e.message));
+});
+document.addEventListener('submit',async ev=>{
+  const form=ev.target;
+  if(!['modal-form','rules-form','preferences-form'].includes(form.id))return;
+  ev.preventDefault();
+  const b=form.querySelector('button[type=submit]');
+  if(b)b.disabled=true;
+  const handler=modalHandler;
+  try{
+    if(form.id==='rules-form'){await saveRules(form);return;}
+    if(form.id==='preferences-form'){await savePreferences(form);return;}
+    if(!handler)return;
+    const result=await handler(formResult(form),form);
+    if(result!==false){if(modalHandler===handler)closeDialog();render();}
+  }catch(e){
+    if(form.id==='modal-form'&&$('modal-error'))$('modal-error').innerHTML=notice(esc(e.message),'bad');
+    else toast(e.message);
+  }finally{if(b)b.disabled=false;}
+});
+$('dialog').addEventListener('close',()=>{if(!$('dialog').open)modalHandler=null;});
+const observer=new MutationObserver(records=>{
+  if(records.some(record=>Array.from(record.addedNodes).some(n=>n.nodeType===1&&(n.matches('.table-wrap')||n.querySelector('.table-wrap'))))){
+    prepareTables($('app'));prepareTables($('dialog'));
+  }
+});
+observer.observe($('app'),{childList:true,subtree:true});observer.observe($('dialog'),{childList:true,subtree:true});
+async function init(){
+  await openStorage();
+  F={...FILTERS,period:S.settings.period,...(S.settings.remember?S.filters:{})};
+  page=PAGES[S.settings.home]?S.settings.home:'overview';
+  render();
+  if(storageError){toast('Armazenamento local indisponível. Abra o arquivo em uma janela normal do Edge ou Chrome.');return;}
+  if(S.lastBackup&&(Date.now()-Date.parse(S.lastBackup))/86400000>=S.settings.backupDays)toast('Está na hora de baixar um backup em Configurações.');
+}
+init().catch(error=>{
+  $('app').innerHTML=notice('Erro ao iniciar a base local. '+esc(error.message),'bad');
+  $('app').setAttribute('aria-busy','false');
+  setStorage('Falha de inicialização',true);
+});
+
+</script>
+</body>
+</html>
